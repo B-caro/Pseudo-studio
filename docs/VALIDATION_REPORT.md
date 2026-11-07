@@ -1,5 +1,16 @@
 # Informe de validación — Pseudo / Studio
 
+## Catálogo propio de errores y aceptación OCI — 2026-11-06
+
+Revalidación posterior al renombre de diagnósticos y excepciones descrito en [CATALOGO_ERRORES.md](CATALOGO_ERRORES.md). El entorno de esta corrida fue Linux Arch (kernel 7.2.14) con un daemon Docker 29.9.3 **rootless de usuario**; la frontera declarada fue `rootless-oci`, no una VM Docker Desktop. Las imágenes fijadas por digest siguen siendo Python 3.12.14 y Node v22.22.2.
+
+- `OciRunner.verify_controls()`: disponible. Ambas imágenes pasan como UID 10001, `NoNewPrivs=1`, seccomp activo y cero capabilities; límites de 5 s, 256 MiB, 1 CPU, 64 procesos y 1 MiB de salida.
+- `.venv/bin/pytest -q`: **94 passed y 91 subtests passed**, sin fallos (36,67 s), con los códigos `PS-*` verificados en compilador, API y runner.
+- `scripts/run_official_acceptance.py`: **30/30** ejecuciones reales A–E en Python y Node; stdout exacto, stderr vacío y exit 0.
+- `scripts/run_extended_acceptance.py`: **54/54** checks: compilaciones válidas, diagnósticos negativos con span (`PS-SIN`, `PS-SEM`) y errores de ejecución controlados en ambos runtimes (`PS-EJE-01` a `PS-EJE-09` según el caso).
+- `.venv/bin/ruff check backend scripts`, `.venv/bin/ruff format --check backend scripts` y `git diff --check`: pasan.
+- Los reportes `reports/acceptance-results.*` y `reports/extended-acceptance-results.*` fueron regenerados con este catálogo y registran la frontera `rootless-oci`. No se repitieron Playwright ni el build del frontend en esta corrida.
+
 ## Cierre de brechas de Fases 2 y 3 — 2026-10-24
 
 Esta sección registra la revalidación más reciente sobre el árbol de trabajo actual y **sustituye los reportes históricos de indisponibilidad de OCI** que siguen citados abajo con su fecha original.
@@ -9,7 +20,7 @@ Esta sección registra la revalidación más reciente sobre el árbol de trabajo
 - `.venv/bin/pytest -q`: **94 passed y 91 subtests passed**, cobertura backend 90%; un warning de deprecación de Starlette TestClient/httpx, sin fallos (165,14 s).
 - `npm run test:e2e`: **10/10** Playwright pasan en Chromium, sin reintentos. Incluye teclado y axe, las ocho secciones, carga/análisis, exportaciones TXT, error→corrección→nuevo análisis, ejecución Python/Node, stdin interactivo, proyectos, casos A–E y viewport móvil. Reporte HTML: `frontend/playwright-report/`; estado: `frontend/test-results/.last-run.json`.
 - `npm run build`: TypeScript y Vite pasan. `.venv/bin/ruff check backend scripts`, `.venv/bin/ruff format --check backend scripts` y `git diff --check`: pasan.
-- `python3.12 scripts/run_official_acceptance.py`: **30/30** ejecuciones aisladas A–E Python/Node. `python3.12 scripts/run_extended_acceptance.py`: **54/54** checks: 28 ejecuciones válidas, seis negativos con spans y catorce errores de runtime controlados. Incluye overflow numérico detectado por una prueba de regresión y corregido con `RUN_NONFINITE`. Los registros incluyen entradas, salidas, stderr, estado, duración y hashes en `reports/acceptance-results.json` y `reports/extended-acceptance-results.json`.
+- `python3.12 scripts/run_official_acceptance.py`: **30/30** ejecuciones aisladas A–E Python/Node. `python3.12 scripts/run_extended_acceptance.py`: **54/54** checks: 28 ejecuciones válidas, seis negativos con spans y catorce errores de runtime controlados. Incluye overflow numérico detectado por una prueba de regresión y corregido con `PS-EJE-03`. Los registros incluyen entradas, salidas, stderr, estado, duración y hashes en `reports/acceptance-results.json` y `reports/extended-acceptance-results.json`.
 - `python3.12 scripts/run_phase1_manual_acceptance.py`: **12/12** casos A/B manuales con stdin agrupado en los runtimes locales; no se cuentan como OCI.
 - `python3.12 scripts/benchmark_compile.py`: 30 mediciones por clase/tamaño. Compilación válida: 100 líneas p50/p95 2.758/3.475 ms; 1.000 líneas 37.494/50.703 ms. Recuperación de errores: 100 líneas y 98 diagnósticos 2.246/4.056 ms; 1.000 líneas y 998 diagnósticos 18.491/24.139 ms. Entorno: Python 3.12.3, WSL2, 12 CPU. JSON y Markdown: `reports/compiler-performance.*`.
 - Evidencia visual del navegador: `reports/phase2-execution-c.png` y `reports/phase2-execution-d.png`; A/B manuales: `reports/phase1-execution-python.png` y `reports/phase1-execution-javascript.png`.
@@ -28,7 +39,7 @@ Los archivos `.txt` de Python/JavaScript son los artefactos completos generados 
 - Se alineó el lexer con la EBNF: ahora acepta el literal decimal `.5`, además de `3.25`; la prueba de lexer y la ejecución de una fuente con `.5` producen `0.5` tanto en Python como en JavaScript.
 - `.venv/bin/pytest -q backend/tests/test_lexer.py backend/tests/test_phase1_manual_translations.py`: **9 pruebas + 12 subtests aprobados**; Ruff y `node --check` pasan en los archivos modificados.
 - Suite sin dependencias de OCI: **43 passed, 2 deselected, 33 subtests passed** con pruebas del lexer, parser, semántica, codegen, compilador, proyectos, fixtures y A/B.
-- Intento de suite completa: **51 passed, 15 failed, 16 errors, 33 subtests passed**. Los casos que fallan requieren ejecución/estado del runner OCI; `health` informa `degraded` porque Docker no responde y las pruebas de integración reportan `RUN_SANDBOX_UNAVAILABLE`. No se deshabilitaron ni alteraron esas pruebas.
+- Intento de suite completa: **51 passed, 15 failed, 16 errors, 33 subtests passed**. Los casos que fallan requieren ejecución/estado del runner OCI; `health` informa `degraded` porque Docker no responde y las pruebas de integración reportan `PS-EJE-16`. No se deshabilitaron ni alteraron esas pruebas.
 - Las imágenes `reports/phase1-execution-python.png` y `reports/phase1-execution-javascript.png` representan el stdout realmente capturado de A-1 y B-2, con entradas, runtime y exit code; se insertaron como evidencia visual en el informe.
 - El DOCX configura referencias de página y número de página como campos de Word que se actualizan al abrir. No se generó un PDF nuevo en esta sesión: no hay Microsoft Word ni LibreOffice/soffice instalado para paginar y renderizar el documento aquí.
 - En esta sesión `python3.12 scripts/manage.py verify` y `start` no pueden habilitar OCI: el engine Docker no responde. Por eso las 12 ejecuciones nuevas son en los runtimes locales y no se presentan como prueba de aislamiento. Las ejecuciones OCI oficiales 30/30 del informe anterior se conservan como evidencia histórica, no se atribuyen a esta sesión.
@@ -41,7 +52,7 @@ Se agregó una batería de programas inéditos para someter el mismo compilador 
 - `python3.12 scripts/run_extended_acceptance.py`: **45/45 checks** en el runner OCI `docker-desktop-vm`, con Python 3.12.14 y Node v22.22.2: 5 compilaciones válidas, 24 ejecuciones válidas (12 entradas/casos en ambos runtimes), 6 diagnósticos negativos con código/fase/span exactos y 10 errores de runtime controlados en ambos runtimes. Evidencia con entradas, stdout/stderr, exit, duración y hashes en `reports/extended-acceptance-results.json/.md`.
 - `python3.12 scripts/run_official_acceptance.py`: **30/30** ejecuciones oficiales A–E en OCI después del cambio semántico; salida exacta, stderr vacío y exit 0. Evidencia regenerada en `reports/acceptance-results.json/.md`.
 - `.venv/bin/ruff check backend scripts`, `.venv/bin/ruff format --check backend scripts` y `git diff --check`: pasan; 38 archivos con formato verificado.
-- La prueba de una función que concatena texto detectó que un parámetro aún desconocido se trataba como número durante el análisis previo a la llamada. Se corrigió la inferencia en `backend/compiler/semantic.py`: `+` restringe a texto el identificador desconocido y rechaza una llamada con argumento numérico (`N06`, `SEM_TYPE_MISMATCH`, línea 3, columna 10). La salida de ambas traducciones ahora pasa en los casos X04.
+- La prueba de una función que concatena texto detectó que un parámetro aún desconocido se trataba como número durante el análisis previo a la llamada. Se corrigió la inferencia en `backend/compiler/semantic.py`: `+` restringe a texto el identificador desconocido y rechaza una llamada con argumento numérico (`N06`, `PS-SEM-03`, línea 3, columna 10). La salida de ambas traducciones ahora pasa en los casos X04.
 
 Para reproducir los nuevos casos: `.venv/bin/pytest -q backend/tests/test_extended_cases.py` y `python3.12 scripts/run_extended_acceptance.py`. El detalle de alcance está en `docs/EXTENDED_TESTING.md`.
 

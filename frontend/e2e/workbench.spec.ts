@@ -78,7 +78,7 @@ test("analyze and translate real source, show diagnostics and provide working do
   await replaceSource(page, "Inicio\nEscribir @\nFin\n");
   await page.getByRole("button", { name: "◎ Analizar" }).click();
   await page.getByRole("tab", { name: /Errores/ }).click();
-  await expect(page.getByText("LEX_INVALID_CHAR", { exact: false })).toBeVisible();
+  await expect(page.getByText("PS-LEX-01", { exact: false })).toBeVisible();
   await page.locator(".diagnostic-card").first().click();
   await expect(page.locator(".cm-content")).toBeFocused();
   await expect(page.getByRole("button", { name: "Traducir ↗" })).toBeDisabled();
@@ -90,7 +90,7 @@ test("analyze and translate real source, show diagnostics and provide working do
   const diagnosticText = await diagnosticTextDownload;
   expect(diagnosticText.suggestedFilename()).toContain("diagnostics-txt-");
   const diagnosticTextContents = await readFile((await diagnosticText.path())!, "utf8");
-  expect(diagnosticTextContents).toContain("LEX_INVALID_CHAR");
+  expect(diagnosticTextContents).toContain("PS-LEX-01");
   expect(diagnosticTextContents).toContain("Sugerencia:");
   await replaceSource(page, 'Inicio\nEscribir "😀"\nEscribir falta\nFin\n');
   await page.getByRole("button", { name: "◎ Analizar" }).click();

@@ -233,7 +233,7 @@
 - [ ] P11-A1 — A/1: inputs `4,2,3` → `El resultado es: 16` tanto PY como JS.
 - [ ] P11-A2 — A/2: inputs `10,5,2` → `El resultado es: 28` en ambos.
 - [ ] P11-A3 — A/3: inputs `6,3,4` → `El resultado es: 34` en ambos.
-- [ ] P11-A4 — A/negativo: `b=0` no aborta la API; produce `RUN_DIV_ZERO` en ambos.
+- [ ] P11-A4 — A/negativo: `b=0` no aborta la API; produce `PS-EJE-08` en ambos.
 
 ### B: condiciones anidadas
 - [ ] P11-B1 — B/1: `8,80` → `Aprobado` en ambos.
@@ -346,7 +346,7 @@
 - **Dependencia faltante:** indicar versión/instalación requerida, comprobar si puede instalarse legal y técnicamente en el entorno; seguir con tareas independientes y no reportar el componente como terminado.
 - **Fallo en tests:** reproducir, identificar causa raíz, corregir implementación y repetir tests. No modificar el expected oficial para que coincida con el error.
 - **Ambigüedad de fuente académica:** elegir semántica documentada que respete A–E y registrar decisión; no inventar programa F ni alterar salida académica.
-- **Sin motor rootless o sin permisos:** dejar explícitamente `RUN_SANDBOX_UNAVAILABLE`; ofrecer pasos concretos de configuración y mantener deshabilitado ejecutar. No ejecutar sin aislamiento ni simular la salida.
+- **Sin motor rootless o sin permisos:** dejar explícitamente `PS-EJE-16`; ofrecer pasos concretos de configuración y mantener deshabilitado ejecutar. No ejecutar sin aislamiento ni simular la salida.
 - **Falta de credenciales/acciones externas:** no inventar ni imprimir secretos. Solicitar solo la intervención estrictamente necesaria y seguir el resto.
 - **Pausa de implementación:** dejar checkpoints, estado y comando «siguiente tarea», sin marcar pendiente como terminado. Reanudar desde `docs/IMPLEMENTATION_STATUS.md` y el plan.
 

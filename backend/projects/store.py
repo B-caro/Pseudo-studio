@@ -11,11 +11,11 @@ from pathlib import Path
 from typing import Any, Iterator
 
 
-class ProjectNotFound(LookupError):
+class PseudoProjectNotFound(LookupError):
     pass
 
 
-class ProjectConflict(RuntimeError):
+class PseudoProjectConflict(RuntimeError):
     pass
 
 
@@ -111,7 +111,7 @@ class ProjectStore:
         with self._connection() as connection:
             row = connection.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
         if row is None:
-            raise ProjectNotFound(project_id)
+            raise PseudoProjectNotFound(project_id)
         return self._project(row)
 
     def create_project(self, name: str, source: str) -> dict[str, Any]:
@@ -130,10 +130,12 @@ class ProjectStore:
             row = connection.execute("SELECT version FROM projects WHERE id = ?", (project_id,)).fetchone()
             if row is None:
                 connection.execute("ROLLBACK")
-                raise ProjectNotFound(project_id)
+                raise PseudoProjectNotFound(project_id)
             if row["version"] != expected_version:
                 connection.execute("ROLLBACK")
-                raise ProjectConflict(f"Expected version {expected_version}; current version is {row['version']}.")
+                raise PseudoProjectConflict(
+                    f"Expected version {expected_version}; current version is {row['version']}."
+                )
             cursor = connection.execute(
                 """UPDATE projects SET name = ?, source = ?, source_hash = ?, updated_at = ?, version = version + 1
                    WHERE id = ? AND version = ?""",
@@ -141,7 +143,7 @@ class ProjectStore:
             )
             if cursor.rowcount != 1:
                 connection.execute("ROLLBACK")
-                raise ProjectConflict("El proyecto cambió mientras se guardaba.")
+                raise PseudoProjectConflict("El proyecto cambió mientras se guardaba.")
             connection.execute("COMMIT")
         return self.get_project(project_id)
 
@@ -153,7 +155,7 @@ class ProjectStore:
         with self._connection() as connection:
             cursor = connection.execute("DELETE FROM projects WHERE id = ?", (project_id,))
         if cursor.rowcount == 0:
-            raise ProjectNotFound(project_id)
+            raise PseudoProjectNotFound(project_id)
 
     def record_run(self, result: dict[str, Any], project_id: str | None = None) -> None:
         with self._connection() as connection:

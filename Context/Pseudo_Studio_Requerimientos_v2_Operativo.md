@@ -157,7 +157,7 @@ Para reproducir exactamente las pruebas académicas el compilador debe respetar 
 
 Cada nodo AST guarda `node_id`, `kind`, `span {start_line,start_column,end_line,end_column}`, hijos y anotaciones de tipo (estas últimas solo después del análisis semántico). La tabla de símbolos almacena `name`, `scope`, `kind`, `type`, `declaration_span`, `initialized`, `references`. Los datos serializados no contienen objetos ejecutables. Tokens y AST deben corresponder al texto de entrada y sus posiciones reales.
 
-Diagnóstico canónico: `{"code":"SEM_UNDEFINED_IDENTIFIER","stage":"semantic","severity":"error","message":"Variable 'x' no definida","span":{"start_line":3,"start_column":10,"end_line":3,"end_column":11},"hint":"Inicialícela antes de utilizarla"}`. Enumerar además códigos coherentes `LEX_INVALID_CHAR`, `LEX_UNTERMINATED_STRING`, `SYN_MISSING_ENDIF`, `SYN_UNEXPECTED_TOKEN`, `SEM_TYPE_MISMATCH`, `SEM_UNINITIALIZED`, `SEM_WRONG_ARITY`, `RUN_DIV_ZERO`, `RUN_BOUNDS`, `RUN_INPUT_MISSING`, `RUN_TIMEOUT`, `RUN_MEMORY`, `RUN_SANDBOX_UNAVAILABLE`, `RUN_CANCELLED`.
+Diagnóstico canónico: `{"code":"PS-SEM-01","stage":"semantic","severity":"error","message":"Variable 'x' no definida","span":{"start_line":3,"start_column":10,"end_line":3,"end_column":11},"hint":"Inicialícela antes de utilizarla"}`. Enumerar además códigos coherentes `PS-LEX-01`, `PS-LEX-04`, `PS-SIN-05`, `PS-SIN-01`, `PS-SEM-03`, `PS-SEM-02`, `PS-SEM-05`, `PS-EJE-08`, `PS-EJE-06`, `PS-EJE-01`, `PS-EJE-12`, `PS-EJE-13`, `PS-EJE-16`, `PS-EJE-14`.
 
 ## 5. Arquitectura integral e interconexiones
 
@@ -285,14 +285,14 @@ Transcribir en `examples/` los cinco programas **respetando su sintaxis** como a
 
 | Caso | Fuente/entrada | Resultado verificable |
 |---|---|---|
-| N-01 | `Escribir @` | error `LEX_INVALID_CHAR` con ubicación; 0 artefactos. |
+| N-01 | `Escribir @` | error `PS-LEX-01` con ubicación; 0 artefactos. |
 | N-02 | `resultado = (a + b` | error sintáctico de paréntesis; 0 artefactos. |
 | N-03 | `Escribir total` antes de definir | error semántico de símbolo; 0 artefactos. |
 | N-04 | `Si x > 0 Entonces` sin `FinSi` | diagnóstico sintáctico de bloque sin cerrar. |
 | N-05 | repetir nombre de función o llamar con aridad errónea | error semántico con ubicación. |
 | N-06 | `Dimension a[3]`, acceder `a[0]` o `a[4]` | compilación válida; error controlado en runtime con source span. |
 | N-07 | A con `b=0` | error runtime de división entre cero en ambos destinos. |
-| N-08 | C/D con input no numérico o incompleto | error `RUN_INPUT_INVALID`/`RUN_INPUT_MISSING`; no stacktrace sin procesar al usuario. |
+| N-08 | C/D con input no numérico o incompleto | error `PS-EJE-02`/`PS-EJE-01`; no stacktrace sin procesar al usuario. |
 | N-09 | `Paso 0` literal o calculado | error semántico preventivo si constante, runtime si dinámico. |
 | N-10 | bucle infinito en `Mientras` | timeout/cancelación real, proceso y contenedor terminados. |
 | N-11 | instrucciones que intentan red, rutas host o invocación de shell vía texto de entrada | fuente fuera de gramática rechazada o aislamiento bloquea acción; no acceso indebido. |

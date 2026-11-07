@@ -66,13 +66,13 @@ test("API and UI analyze real source and export equivalent code and actionable e
   await page.locator(".cm-content").fill("Inicio\nEscribir @\nFin\n");
   await page.getByRole("button", { name: "◎ Analizar" }).click();
   await expect(page.getByRole("tab", { name: /Errores/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: "LEX_INVALID_CHAR · lexical" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "PS-LEX-01 · lexical" })).toBeVisible();
   const errorsDownloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Exportar errores .txt" }).click();
   const errorsDownload = await errorsDownloadPromise;
   const errors = await readFile((await errorsDownload.path())!, "utf8");
   expect(errors).toContain("SHA-256 de la fuente:");
-  expect(errors).toContain("LEX_INVALID_CHAR");
+  expect(errors).toContain("PS-LEX-01");
   expect(errors).toContain("Ubicación: línea 2, columna 10");
   expect(errors).toContain("Sugerencia:");
 

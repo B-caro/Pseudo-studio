@@ -10,7 +10,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from backend.compiler.service import compile_source
-from backend.runtime.runner import OciRunner, RunnerBusy
+from backend.runtime.runner import OciRunner, PseudoRunnerBusy
 from backend.test_service.official import official_stdout
 
 
@@ -60,21 +60,19 @@ class OciRunnerIntegrationTests(unittest.TestCase):
         for target in ("python", "javascript"):
             div_result = self._run(division, ["0"], target)
             self.assertEqual(
-                (div_result.status, div_result.error_code, div_result.exit_code), ("runtime_error", "RUN_DIV_ZERO", 70)
+                (div_result.status, div_result.error_code, div_result.exit_code), ("runtime_error", "PS-EJE-08", 70)
             )
             input_result = self._run(invalid_input, ["NaN"], target)
             self.assertEqual(
                 (input_result.status, input_result.error_code, input_result.exit_code),
-                ("runtime_error", "RUN_INPUT_INVALID", 70),
+                ("runtime_error", "PS-EJE-02", 70),
             )
 
     def test_missing_numeric_input_is_controlled_for_both_targets(self) -> None:
         source = "Inicio\nLeer dato\nEscribir dato\nFin\n"
         for target in ("python", "javascript"):
             result = self._run(source, [], target)
-            self.assertEqual(
-                (result.status, result.error_code, result.exit_code), ("runtime_error", "RUN_INPUT_MISSING", 70)
-            )
+            self.assertEqual((result.status, result.error_code, result.exit_code), ("runtime_error", "PS-EJE-01", 70))
 
     def test_dynamic_zero_step_is_rejected_at_runtime_for_both_targets(self) -> None:
         source = "Inicio\nLeer incremento\nPara i = 1 Hasta 3 Paso incremento Hacer\nEscribir i\nFinPara\nFin\n"
@@ -83,16 +81,14 @@ class OciRunnerIntegrationTests(unittest.TestCase):
         for target in ("python", "javascript"):
             artifact = compiled.artifacts[target]
             result = self.runner.run_batch(target, artifact.source, ["0"], compiled.source_hash, artifact.artifact_hash)
-            self.assertEqual(
-                (result.status, result.error_code, result.exit_code), ("runtime_error", "RUN_INVALID_STEP", 70)
-            )
+            self.assertEqual((result.status, result.error_code, result.exit_code), ("runtime_error", "PS-EJE-09", 70))
 
     def test_arrays_are_one_based_and_bounds_errors_are_controlled(self) -> None:
         for index in (0, 4):
             source = f"Inicio\nDimension datos[3]\nEscribir datos[{index}]\nFin\n"
             for target in ("python", "javascript"):
                 result = self._run(source, [], target)
-                self.assertEqual((result.status, result.error_code), ("runtime_error", "RUN_BOUNDS"))
+                self.assertEqual((result.status, result.error_code), ("runtime_error", "PS-EJE-06"))
                 runtime_error = next(
                     line for line in result.stderr.splitlines() if line.startswith("PSEUDO_RUNTIME_ERROR ")
                 )
@@ -212,12 +208,12 @@ Fin
         infinite = "Inicio\ni = 0\nMientras Verdadero Hacer\ni = i + 1\nFinMientras\nFin\n"
         short_runner = OciRunner(timeout_seconds=0.7)
         timed = self._run(infinite, [], "python", short_runner)
-        self.assertEqual((timed.status, timed.error_code), ("timed_out", "RUN_TIMEOUT"))
+        self.assertEqual((timed.status, timed.error_code), ("timed_out", "PS-EJE-12"))
 
         output = 'Inicio\nMientras Verdadero Hacer\nEscribir "salida repetida"\nFinMientras\nFin\n'
         limited_runner = OciRunner(timeout_seconds=5.0, output_limit=1024)
         limited = self._run(output, [], "javascript", limited_runner)
-        self.assertEqual((limited.status, limited.error_code), ("output_limited", "RUN_OUTPUT_LIMIT"))
+        self.assertEqual((limited.status, limited.error_code), ("output_limited", "PS-EJE-15"))
         self.assertLessEqual(len(limited.stdout.encode()) + len(limited.stderr.encode()), 1024)
 
     def test_parallel_sessions_and_manual_cancellation_are_isolated(self) -> None:
@@ -248,7 +244,7 @@ Fin
             healthy_future = pool.submit(self._run, quick, [], "javascript")
             canceled = canceled_future.result(timeout=8)
             healthy = healthy_future.result(timeout=8)
-        self.assertEqual((canceled.status, canceled.error_code), ("cancelled", "RUN_CANCELLED"))
+        self.assertEqual((canceled.status, canceled.error_code), ("cancelled", "PS-EJE-14"))
         self.assertEqual((healthy.status, healthy.exit_code, healthy.stdout), ("completed", 0, "sana\n"))
 
     def test_concurrency_quota_rejects_excess_run_and_releases_slot_after_cancel(self) -> None:
@@ -275,7 +271,7 @@ Fin
                     break
                 time.sleep(0.02)
             self.assertTrue(active)
-            with self.assertRaises(RunnerBusy):
+            with self.assertRaises(PseudoRunnerBusy):
                 limited.run_batch("javascript", artifact.source, [], compiled.source_hash, artifact.artifact_hash)
             self.assertTrue(limited.cancel(run_id))
             self.assertEqual(active_future.result(timeout=8).status, "cancelled")
@@ -347,7 +343,7 @@ socket.on("timeout", () => {{ console.log("NETWORK_BLOCKED"); socket.destroy(); 
             "memory-probe",
             hashlib.sha256(source.encode("utf-8")).hexdigest(),
         )
-        self.assertEqual((result.status, result.error_code, result.exit_code), ("runtime_error", "RUN_MEMORY", 137))
+        self.assertEqual((result.status, result.error_code, result.exit_code), ("runtime_error", "PS-EJE-13", 137))
         self.assertNotIn("UNEXPECTED_ALLOCATION", result.stdout)
 
 

@@ -41,7 +41,7 @@ La suite completa terminó con los conteos vigentes indicados en `docs/VALIDATIO
 
 | Criterio | Estado de implementación | Evidencia que falta para cierre |
 |---|---|---|
-| Generación desde AST (20%) | Dos emitters visitan nodos; errores bloquean generación; hashes y source maps disponibles. | Verificado con suite backend, casos inéditos y aceptación extendida 54/54, incluido `RUN_NONFINITE`. |
+| Generación desde AST (20%) | Dos emitters visitan nodos; errores bloquean generación; hashes y source maps disponibles. | Verificado con suite backend, casos inéditos y aceptación extendida 54/54, incluido `PS-EJE-03`. |
 | Dos destinos (20%) | Python 3 y JavaScript en Node.js, cada uno con artefacto autónomo. | Verificado en OCI; las descargas TXT y los artefactos completos se comparan y ejecutan. |
 | Arreglos y funciones (20%) | Scopes, inferencia, aridad, retorno, arrays 1D y copias al llamar. | Verificado con regresiones de arrays/funciones y casos de borde en ambos runtimes. |
 | Funcionamiento A–E (25%) | Entrada TXT, salidas de código TXT y reporte TXT de errores en API/UI. | E2E 10/10 carga/exporta/ejecuta y valida; aceptación oficial OCI 30/30. |

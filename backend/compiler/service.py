@@ -7,7 +7,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from backend.generators.codegen import GeneratedArtifact, GenerationError, generate
+from backend.generators.codegen import GeneratedArtifact, PseudoGenerationError, generate
 
 from .lexer import lex
 from .model import Diagnostic, serialize
@@ -93,8 +93,8 @@ def compile_source(source: str, targets: tuple[str, ...] = ("python", "javascrip
         for target in targets:
             try:
                 artifacts[target] = generate(parsed.program, semantic.symbols, target, validated=True)
-            except GenerationError as error:
-                diagnostics.append(Diagnostic("GEN_FAILED", "generation", "error", str(error), parsed.program.span))
+            except PseudoGenerationError as error:
+                diagnostics.append(Diagnostic("PS-GEN-01", "generation", "error", str(error), parsed.program.span))
                 break
         phases["generation"] = {
             "status": "failed" if any(item.stage == "generation" for item in diagnostics) else "ok",

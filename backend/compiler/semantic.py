@@ -96,7 +96,7 @@ class SemanticAnalyzer:
         for function in functions:
             if function.normalized_name in self.function_info:
                 self._diag(
-                    "SEM_DUPLICATE_FUNCTION",
+                    "PS-SEM-06",
                     f"La función '{function.name}' está definida más de una vez.",
                     function.span,
                 )
@@ -216,7 +216,7 @@ class SemanticAnalyzer:
                 self._require_type(step_type, "number", statement.step.span, "Paso debe ser numérico.")
                 constant_step = self._constant_number(statement.step)
                 if constant_step == 0:
-                    self._diag("SEM_INVALID_STEP", "Paso no puede ser cero.", statement.step.span)
+                    self._diag("PS-SEM-11", "Paso no puede ser cero.", statement.step.span)
             variable = self._resolve(statement.normalized_variable)
             if variable is None:
                 variable = self._declare(
@@ -258,7 +258,7 @@ class SemanticAnalyzer:
             constant = self._constant_number(statement.size)
             if constant is not None and (constant <= 0 or not constant.is_integer() or constant > 2**53 - 1):
                 self._diag(
-                    "SEM_INVALID_DIMENSION",
+                    "PS-SEM-10",
                     "El tamaño del arreglo debe ser un entero positivo y seguro.",
                     statement.size.span,
                 )
@@ -268,9 +268,7 @@ class SemanticAnalyzer:
                     statement.normalized_name, self.scope, "array", "array", statement.span, True, statement.name
                 )
             elif symbol.kind != "array":
-                self._diag(
-                    "SEM_TYPE_MISMATCH", f"'{statement.name}' ya fue declarado como {symbol.kind}.", statement.span
-                )
+                self._diag("PS-SEM-03", f"'{statement.name}' ya fue declarado como {symbol.kind}.", statement.span)
             symbol.kind = "array"
             symbol.type = "array"
             symbol.element_type = symbol.element_type or UNKNOWN
@@ -280,9 +278,7 @@ class SemanticAnalyzer:
         if isinstance(statement, Return):
             value_type = self._expression(statement.value)
             if not self.current_function:
-                self._diag(
-                    "SEM_RETURN_OUTSIDE_FUNCTION", "Retornar solo puede usarse dentro de una función.", statement.span
-                )
+                self._diag("PS-SEM-07", "Retornar solo puede usarse dentro de una función.", statement.span)
             else:
                 self.current_function.return_types.append(value_type)
             return
@@ -301,9 +297,7 @@ class SemanticAnalyzer:
                     target.normalized, self.scope, "variable", value_type, target.span, True, target.identifier
                 )
             elif symbol.kind == "function":
-                self._diag(
-                    "SEM_ASSIGN_FUNCTION", f"No se puede asignar a la función '{target.identifier}'.", target.span
-                )
+                self._diag("PS-SEM-08", f"No se puede asignar a la función '{target.identifier}'.", target.span)
             else:
                 self._constrain_symbol(symbol, value_type, span)
             self._write_symbol(symbol, span)
@@ -318,7 +312,7 @@ class SemanticAnalyzer:
             if array_symbol.element_type in (None, UNKNOWN):
                 array_symbol.element_type = value_type
             elif value_type not in (UNKNOWN, array_symbol.element_type):
-                self._diag("SEM_TYPE_MISMATCH", "El valor no coincide con el tipo de los elementos del arreglo.", span)
+                self._diag("PS-SEM-03", "El valor no coincide con el tipo de los elementos del arreglo.", span)
             self._write_symbol(array_symbol, span)
 
     def _expression(self, expression: Expression | None) -> str:
@@ -331,13 +325,11 @@ class SemanticAnalyzer:
         if isinstance(expression, Name):
             symbol = self._resolve(expression.normalized)
             if symbol is None:
-                self._diag(
-                    "SEM_UNDEFINED_IDENTIFIER", f"Variable '{expression.identifier}' no definida.", expression.span
-                )
+                self._diag("PS-SEM-01", f"Variable '{expression.identifier}' no definida.", expression.span)
                 return UNKNOWN
             if symbol.kind == "function":
                 self._diag(
-                    "SEM_EXPECTED_VALUE",
+                    "PS-SEM-09",
                     f"'{expression.identifier}' es una función y requiere una llamada.",
                     expression.span,
                 )
@@ -348,7 +340,7 @@ class SemanticAnalyzer:
                 return symbol.type
             if not self.initialized.get((symbol.scope, symbol.name), symbol.initialized):
                 self._diag(
-                    "SEM_UNINITIALIZED",
+                    "PS-SEM-02",
                     f"'{expression.identifier}' puede usarse antes de inicializarse.",
                     expression.span,
                 )
@@ -393,9 +385,7 @@ class SemanticAnalyzer:
             elif operator in {">", "<", ">=", "<="}:
                 self._compatible(left, right, expression.span)
                 if left not in (UNKNOWN, "number", "string") or right not in (UNKNOWN, "number", "string"):
-                    self._diag(
-                        "SEM_TYPE_MISMATCH", "La comparación requiere números o cadenas compatibles.", expression.span
-                    )
+                    self._diag("PS-SEM-03", "La comparación requiere números o cadenas compatibles.", expression.span)
                 result = "boolean"
             elif (
                 operator == "+"
@@ -412,7 +402,7 @@ class SemanticAnalyzer:
                 self._require_type(left, "number", expression.left.span, "La operación aritmética requiere números.")
                 self._require_type(right, "number", expression.right.span, "La operación aritmética requiere números.")
                 if operator == "/" and self._constant_number(expression.right) == 0:
-                    self._diag("SEM_DIV_ZERO", "División constante entre cero.", expression.right.span)
+                    self._diag("PS-SEM-12", "División constante entre cero.", expression.right.span)
                 result = "number"
             expression.inferred_type = result
             return result
@@ -424,7 +414,7 @@ class SemanticAnalyzer:
         info = self.function_info.get(expression.function)
         argument_types = [self._expression(argument) for argument in expression.arguments]
         if info is None:
-            self._diag("SEM_UNDEFINED_FUNCTION", f"Función '{expression.function}' no definida.", expression.span)
+            self._diag("PS-SEM-04", f"Función '{expression.function}' no definida.", expression.span)
             return UNKNOWN
         if self.current_function:
             self.current_function.called_functions.add(expression.function)
@@ -433,13 +423,13 @@ class SemanticAnalyzer:
                 symbol = self.symbols.get(("global", global_name))
                 if symbol and not self.initialized.get((symbol.scope, symbol.name), symbol.initialized):
                     self._diag(
-                        "SEM_UNINITIALIZED",
+                        "PS-SEM-02",
                         f"La función '{expression.function}' puede leer '{symbol.display_name or symbol.name}' antes de inicializarse.",
                         expression.span,
                     )
         if len(argument_types) != len(info.node.parameters):
             self._diag(
-                "SEM_WRONG_ARITY",
+                "PS-SEM-05",
                 f"'{expression.function}' espera {len(info.node.parameters)} argumentos y recibió {len(argument_types)}.",
                 expression.span,
             )
@@ -468,11 +458,11 @@ class SemanticAnalyzer:
 
     def _require_type(self, actual: str, expected: str, span: Span, message: str) -> None:
         if actual not in (UNKNOWN, expected):
-            self._diag("SEM_TYPE_MISMATCH", message, span)
+            self._diag("PS-SEM-03", message, span)
 
     def _compatible(self, left: str, right: str, span: Span) -> None:
         if left != UNKNOWN and right != UNKNOWN and left != right:
-            self._diag("SEM_TYPE_MISMATCH", f"Tipos incompatibles: {left} y {right}.", span)
+            self._diag("PS-SEM-03", f"Tipos incompatibles: {left} y {right}.", span)
 
     def _constrain_unknown_name(self, expression: Expression, expected: str, span: Span) -> None:
         if not isinstance(expression, Name):
@@ -487,9 +477,7 @@ class SemanticAnalyzer:
         if symbol.type == UNKNOWN:
             symbol.type = expected
         elif symbol.type != expected:
-            self._diag(
-                "SEM_TYPE_MISMATCH", f"'{symbol.name}' tiene tipo {symbol.type}; no puede usarse como {expected}.", span
-            )
+            self._diag("PS-SEM-03", f"'{symbol.name}' tiene tipo {symbol.type}; no puede usarse como {expected}.", span)
 
     def _resolve(self, name: str) -> Symbol | None:
         return self.symbols.get((self.scope, name)) or self.symbols.get(("global", name))

@@ -46,8 +46,8 @@ class LanguageConformanceTests(unittest.TestCase):
 
     def test_syntax_errors_are_located_and_do_not_emit_ast_as_valid(self) -> None:
         for source, expected in [
-            ("Inicio\nx = (1 + 2\nFin\n", "SYN_UNEXPECTED_TOKEN"),
-            ("Inicio\nSi Verdadero Entonces\nEscribir 1\nFin\n", "SYN_UNEXPECTED_TOKEN"),
+            ("Inicio\nx = (1 + 2\nFin\n", "PS-SIN-01"),
+            ("Inicio\nSi Verdadero Entonces\nEscribir 1\nFin\n", "PS-SIN-05"),
         ]:
             parsed = parse(lex(source).tokens)
             self.assertTrue(any(item.code == expected for item in parsed.diagnostics))
@@ -77,7 +77,7 @@ class LanguageConformanceTests(unittest.TestCase):
         result = compile_source(source)
         self.assertFalse(result.translatable)
         self.assertEqual(result.artifacts, {})
-        self.assertIn("LEX_INVALID_CHAR", [item.code for item in result.diagnostics])
+        self.assertIn("PS-LEX-01", [item.code for item in result.diagnostics])
         syntax_errors = [item for item in result.diagnostics if item.stage == "syntax"]
         self.assertEqual([item.span.start_line for item in syntax_errors], [3, 5])
         self.assertTrue(all(item.hint for item in result.diagnostics))
@@ -85,7 +85,7 @@ class LanguageConformanceTests(unittest.TestCase):
     def test_python_spans_remain_codepoint_offsets_after_non_bmp_unicode(self) -> None:
         source = 'Inicio\nEscribir "😀"\nEscribir falta\nFin\n'
         result = compile_source(source, targets=())
-        diagnostic = next(item for item in result.diagnostics if item.code == "SEM_UNDEFINED_IDENTIFIER")
+        diagnostic = next(item for item in result.diagnostics if item.code == "PS-SEM-01")
         self.assertEqual(source[diagnostic.span.start : diagnostic.span.end], "falta")
 
 

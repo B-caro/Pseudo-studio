@@ -18,7 +18,7 @@ class LexerTests(unittest.TestCase):
         result = lex('"uno\\n\\t\\"\\\\" "malo\\q"')
         strings = [token for token in result.tokens if token.kind == "STRING"]
         self.assertEqual(strings[0].value, 'uno\n\t"\\')
-        self.assertEqual([item.code for item in result.diagnostics], ["LEX_INVALID_ESCAPE"])
+        self.assertEqual([item.code for item in result.diagnostics], ["PS-LEX-03"])
         self.assertGreater(result.diagnostics[0].span.end, result.diagnostics[0].span.start)
 
     def test_comments_preserve_newlines_and_offsets(self) -> None:
@@ -29,7 +29,7 @@ class LexerTests(unittest.TestCase):
 
     def test_bad_characters_and_unterminated_strings_are_diagnostics(self) -> None:
         result = lex('Escribir @\nEscribir "no termina')
-        self.assertEqual([item.code for item in result.diagnostics], ["LEX_INVALID_CHAR", "LEX_UNTERMINATED_STRING"])
+        self.assertEqual([item.code for item in result.diagnostics], ["PS-LEX-01", "PS-LEX-04"])
         self.assertEqual((result.diagnostics[0].span.start_line, result.diagnostics[0].span.start_column), (1, 10))
 
     def test_numbers_are_decimal_without_exponent_or_nonfinite_literals(self) -> None:
@@ -41,15 +41,15 @@ class LexerTests(unittest.TestCase):
 
     def test_lexical_diagnostics_include_actionable_suggestions(self) -> None:
         invalid = lex("@")
-        self.assertEqual([item.code for item in invalid.diagnostics], ["LEX_INVALID_CHAR"])
+        self.assertEqual([item.code for item in invalid.diagnostics], ["PS-LEX-01"])
         self.assertIn("Elimine", invalid.diagnostics[0].hint)
         nonfinite = lex("9" * 400)
-        self.assertEqual(nonfinite.diagnostics[0].code, "LEX_INVALID_NUMBER")
+        self.assertEqual(nonfinite.diagnostics[0].code, "PS-LEX-02")
         self.assertIn("finito", nonfinite.diagnostics[0].hint)
 
     def test_numeric_literals_use_ascii_digits(self) -> None:
         result = lex("١")
-        self.assertEqual([item.code for item in result.diagnostics], ["LEX_INVALID_CHAR"])
+        self.assertEqual([item.code for item in result.diagnostics], ["PS-LEX-01"])
         self.assertEqual([token.kind for token in result.tokens], ["EOF"])
 
 

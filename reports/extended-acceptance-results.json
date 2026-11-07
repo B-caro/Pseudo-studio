@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-24T07:27:55.621203+00:00",
+  "generated_at": "2026-11-07T05:08:57.385658+00:00",
   "authority": "Pseudo / Studio implemented grammar v2; independent regression examples, not replacements for Phase 1 A-E.",
   "sandbox": {
     "available": true,
@@ -7,7 +7,7 @@
       "available": true,
       "engine": "docker",
       "engine_ready": true,
-      "isolation_boundary": "docker-desktop-vm",
+      "isolation_boundary": "rootless-oci",
       "seccomp": true,
       "images": {
         "python": true,
@@ -121,9 +121,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 620.0013789994046,
+      "duration_ms": 169.10151999991285,
       "source_hash": "7ab62e0e70ac7c51fba47819bb28bad23cbb1eba2d2f603ce27136bed98b3e7f",
-      "artifact_hash": "9abc7ca494b450158866bf179d94acb91b2904720f88a352eee3ae5d4e0494a8",
+      "artifact_hash": "7eda127d6af47fcad22f42e0b45adb6f4ecc1be40fb8ee73c8a0d39536369823",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -141,9 +141,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 569.1940599999725,
+      "duration_ms": 135.47134100008407,
       "source_hash": "7ab62e0e70ac7c51fba47819bb28bad23cbb1eba2d2f603ce27136bed98b3e7f",
-      "artifact_hash": "9a5168e72c191b7a5e958534ebcc0c2806b0e3899e756e2c6feefebd6053b85f",
+      "artifact_hash": "e33aef4b8843b33c0150ff714cce956b011e951858d202465b8e854a997e7966",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -161,9 +161,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 603.7098169999808,
+      "duration_ms": 165.95837400018354,
       "source_hash": "7ab62e0e70ac7c51fba47819bb28bad23cbb1eba2d2f603ce27136bed98b3e7f",
-      "artifact_hash": "9abc7ca494b450158866bf179d94acb91b2904720f88a352eee3ae5d4e0494a8",
+      "artifact_hash": "7eda127d6af47fcad22f42e0b45adb6f4ecc1be40fb8ee73c8a0d39536369823",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -181,9 +181,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 613.1445619994338,
+      "duration_ms": 133.53005499993742,
       "source_hash": "7ab62e0e70ac7c51fba47819bb28bad23cbb1eba2d2f603ce27136bed98b3e7f",
-      "artifact_hash": "9a5168e72c191b7a5e958534ebcc0c2806b0e3899e756e2c6feefebd6053b85f",
+      "artifact_hash": "e33aef4b8843b33c0150ff714cce956b011e951858d202465b8e854a997e7966",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -201,9 +201,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 617.1094580004137,
+      "duration_ms": 162.27025300031528,
       "source_hash": "7ab62e0e70ac7c51fba47819bb28bad23cbb1eba2d2f603ce27136bed98b3e7f",
-      "artifact_hash": "9abc7ca494b450158866bf179d94acb91b2904720f88a352eee3ae5d4e0494a8",
+      "artifact_hash": "7eda127d6af47fcad22f42e0b45adb6f4ecc1be40fb8ee73c8a0d39536369823",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -221,9 +221,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 525.2132139994501,
+      "duration_ms": 127.74527100009436,
       "source_hash": "7ab62e0e70ac7c51fba47819bb28bad23cbb1eba2d2f603ce27136bed98b3e7f",
-      "artifact_hash": "9a5168e72c191b7a5e958534ebcc0c2806b0e3899e756e2c6feefebd6053b85f",
+      "artifact_hash": "e33aef4b8843b33c0150ff714cce956b011e951858d202465b8e854a997e7966",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -244,9 +244,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 619.4801620004,
+      "duration_ms": 169.4958489997589,
       "source_hash": "20b7cb6d9dc9f10225fec06725cfa87aed6901a410d411a92be053201038b15f",
-      "artifact_hash": "7efaf2de6149409d511362d99e30653e2545956a44959c7693a397a8fb67489a",
+      "artifact_hash": "bb75dcc0bc7aa21ae2158d9219adf1cc5d7b91e25d848c400f0bfb697fc0ca37",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -267,9 +267,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 630.8208640002704,
+      "duration_ms": 134.8268219999227,
       "source_hash": "20b7cb6d9dc9f10225fec06725cfa87aed6901a410d411a92be053201038b15f",
-      "artifact_hash": "d0175e72384c2b0ab36476eccbfd172465d77f27b15d97db2f419777fd946453",
+      "artifact_hash": "ae041d72ec4c7fe46d4ce0619336ffe1506b3995f829d1d4cd2d3a78de88b842",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -289,9 +289,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 584.9373250002827,
+      "duration_ms": 164.25712999989628,
       "source_hash": "20b7cb6d9dc9f10225fec06725cfa87aed6901a410d411a92be053201038b15f",
-      "artifact_hash": "7efaf2de6149409d511362d99e30653e2545956a44959c7693a397a8fb67489a",
+      "artifact_hash": "bb75dcc0bc7aa21ae2158d9219adf1cc5d7b91e25d848c400f0bfb697fc0ca37",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -311,9 +311,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 575.4323250002926,
+      "duration_ms": 133.07710199978828,
       "source_hash": "20b7cb6d9dc9f10225fec06725cfa87aed6901a410d411a92be053201038b15f",
-      "artifact_hash": "d0175e72384c2b0ab36476eccbfd172465d77f27b15d97db2f419777fd946453",
+      "artifact_hash": "ae041d72ec4c7fe46d4ce0619336ffe1506b3995f829d1d4cd2d3a78de88b842",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -331,9 +331,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 646.1639849994754,
+      "duration_ms": 171.57435800027088,
       "source_hash": "08ee791239751e25c06e613175719e25840393d756cb4daf148ada44179b213d",
-      "artifact_hash": "bb65339091c825cf58cf4bcd6f82f049d44f1b9ad985c4cd89fd90e9834e08db",
+      "artifact_hash": "6e8ca59e3a42dcd02d447baae356734f15336e03277c7cf104c7a35a7862a05e",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -351,9 +351,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 559.2788989997644,
+      "duration_ms": 132.7542710000671,
       "source_hash": "08ee791239751e25c06e613175719e25840393d756cb4daf148ada44179b213d",
-      "artifact_hash": "e98df68d9e17380cd3edac34256047fd76dcdc2f705fe63148a56fcfc9285852",
+      "artifact_hash": "47581b3e84fa2aafa05343447cc3957cf7b085dd0830b8b509630bcd084b6bab",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -371,9 +371,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 662.4872100001085,
+      "duration_ms": 167.5345090002338,
       "source_hash": "08ee791239751e25c06e613175719e25840393d756cb4daf148ada44179b213d",
-      "artifact_hash": "bb65339091c825cf58cf4bcd6f82f049d44f1b9ad985c4cd89fd90e9834e08db",
+      "artifact_hash": "6e8ca59e3a42dcd02d447baae356734f15336e03277c7cf104c7a35a7862a05e",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -391,9 +391,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 714.3565770002169,
+      "duration_ms": 137.61208899995836,
       "source_hash": "08ee791239751e25c06e613175719e25840393d756cb4daf148ada44179b213d",
-      "artifact_hash": "e98df68d9e17380cd3edac34256047fd76dcdc2f705fe63148a56fcfc9285852",
+      "artifact_hash": "47581b3e84fa2aafa05343447cc3957cf7b085dd0830b8b509630bcd084b6bab",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -411,9 +411,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 879.7810150008445,
+      "duration_ms": 167.43729299969345,
       "source_hash": "08ee791239751e25c06e613175719e25840393d756cb4daf148ada44179b213d",
-      "artifact_hash": "bb65339091c825cf58cf4bcd6f82f049d44f1b9ad985c4cd89fd90e9834e08db",
+      "artifact_hash": "6e8ca59e3a42dcd02d447baae356734f15336e03277c7cf104c7a35a7862a05e",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -431,9 +431,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 746.5685360002681,
+      "duration_ms": 148.35640199999034,
       "source_hash": "08ee791239751e25c06e613175719e25840393d756cb4daf148ada44179b213d",
-      "artifact_hash": "e98df68d9e17380cd3edac34256047fd76dcdc2f705fe63148a56fcfc9285852",
+      "artifact_hash": "47581b3e84fa2aafa05343447cc3957cf7b085dd0830b8b509630bcd084b6bab",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -451,9 +451,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 675.8940649997385,
+      "duration_ms": 235.11638499985565,
       "source_hash": "d75d0be8c1fdd21dc4fab3b0ad207041c26fc3286ec390d7ca4da8894b56ea34",
-      "artifact_hash": "537b0db66f486d91c04f17ff26cc7f776cf79282a1db179b71bf4cdb640f5121",
+      "artifact_hash": "3d246381e9d7cc63f2261c533f8f76f9a88b420a5a86c8f61da9304da1183155",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -471,9 +471,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 671.3929470006406,
+      "duration_ms": 142.94025299977875,
       "source_hash": "d75d0be8c1fdd21dc4fab3b0ad207041c26fc3286ec390d7ca4da8894b56ea34",
-      "artifact_hash": "cd609e592b634e888cb6b63cefd1ea99ebcafd2928da077eed656e1f732679e9",
+      "artifact_hash": "c97a5aed6f101fb007ceed8ab9b8211231c66ef9ae5d803ab1ed502251763a3d",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -491,9 +491,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 635.0512799999706,
+      "duration_ms": 164.7181600001204,
       "source_hash": "d75d0be8c1fdd21dc4fab3b0ad207041c26fc3286ec390d7ca4da8894b56ea34",
-      "artifact_hash": "537b0db66f486d91c04f17ff26cc7f776cf79282a1db179b71bf4cdb640f5121",
+      "artifact_hash": "3d246381e9d7cc63f2261c533f8f76f9a88b420a5a86c8f61da9304da1183155",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -511,9 +511,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 587.662339000417,
+      "duration_ms": 133.18856500018228,
       "source_hash": "d75d0be8c1fdd21dc4fab3b0ad207041c26fc3286ec390d7ca4da8894b56ea34",
-      "artifact_hash": "cd609e592b634e888cb6b63cefd1ea99ebcafd2928da077eed656e1f732679e9",
+      "artifact_hash": "c97a5aed6f101fb007ceed8ab9b8211231c66ef9ae5d803ab1ed502251763a3d",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -531,9 +531,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 619.472432999828,
+      "duration_ms": 164.14710700018986,
       "source_hash": "a10437b6260dff988466937880d53a9f36bb608bfc414d5d52422d0c768f0569",
-      "artifact_hash": "0563485ab92aacb19789810f71b489a87610d6077831483b20acd63ca7255692",
+      "artifact_hash": "f34fbdf91420031e41ba5eb16fad7f71503a160b0f36371e2c03d72ae907ca6d",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -551,9 +551,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 557.8296789999513,
+      "duration_ms": 139.25578099997438,
       "source_hash": "a10437b6260dff988466937880d53a9f36bb608bfc414d5d52422d0c768f0569",
-      "artifact_hash": "0cddad6859a2d69d9bf688f138f0e1ee6441099f6873aaac8b341e6b68d21b8b",
+      "artifact_hash": "21becd8dd2c6b0168f760fbcc0765819d88df0333a774bf02f80b89271101411",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -571,9 +571,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 687.1045019997837,
+      "duration_ms": 171.01965100027883,
       "source_hash": "a10437b6260dff988466937880d53a9f36bb608bfc414d5d52422d0c768f0569",
-      "artifact_hash": "0563485ab92aacb19789810f71b489a87610d6077831483b20acd63ca7255692",
+      "artifact_hash": "f34fbdf91420031e41ba5eb16fad7f71503a160b0f36371e2c03d72ae907ca6d",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -591,9 +591,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 536.9106010002724,
+      "duration_ms": 130.21362800009229,
       "source_hash": "a10437b6260dff988466937880d53a9f36bb608bfc414d5d52422d0c768f0569",
-      "artifact_hash": "0cddad6859a2d69d9bf688f138f0e1ee6441099f6873aaac8b341e6b68d21b8b",
+      "artifact_hash": "21becd8dd2c6b0168f760fbcc0765819d88df0333a774bf02f80b89271101411",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -616,9 +616,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 640.4956429996673,
+      "duration_ms": 173.04112300007546,
       "source_hash": "8ee67075c207b7dd61a7965808873934d61478d0f728a54565ab44c768c45757",
-      "artifact_hash": "a7a593116b3d2b97f75ae3109f35e51c0577406014d7356a679d937964b6a915",
+      "artifact_hash": "ee154c2069bc0b5ac0f4e483a9e549b3696cbbc5cd2c698f50425e54c5f2d5b8",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -641,9 +641,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 684.2419509994215,
+      "duration_ms": 138.0505299998731,
       "source_hash": "8ee67075c207b7dd61a7965808873934d61478d0f728a54565ab44c768c45757",
-      "artifact_hash": "36dd145cb0f850d043c891722b0f2d4a1097ff187af9fa7e28d58c72144a9f0c",
+      "artifact_hash": "1a2d7b51c7ef61bf0426fcac953e161bd87d90aced485ef1ac0f4d029afd137a",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -665,9 +665,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 622.875238999768,
+      "duration_ms": 165.65730399997847,
       "source_hash": "8ee67075c207b7dd61a7965808873934d61478d0f728a54565ab44c768c45757",
-      "artifact_hash": "a7a593116b3d2b97f75ae3109f35e51c0577406014d7356a679d937964b6a915",
+      "artifact_hash": "ee154c2069bc0b5ac0f4e483a9e549b3696cbbc5cd2c698f50425e54c5f2d5b8",
       "runtime_version": "3.12.14",
       "error_code": null,
       "passed": true
@@ -689,9 +689,9 @@
       "stderr": "",
       "status": "completed",
       "exit_code": 0,
-      "duration_ms": 532.8967249997731,
+      "duration_ms": 129.0360320003856,
       "source_hash": "8ee67075c207b7dd61a7965808873934d61478d0f728a54565ab44c768c45757",
-      "artifact_hash": "36dd145cb0f850d043c891722b0f2d4a1097ff187af9fa7e28d58c72144a9f0c",
+      "artifact_hash": "1a2d7b51c7ef61bf0426fcac953e161bd87d90aced485ef1ac0f4d029afd137a",
       "runtime_version": "v22.22.2",
       "error_code": null,
       "passed": true
@@ -704,13 +704,13 @@
       "source_hash": "ebee7d04b92969adf3b5a2253d8de455d755c549072b4ecd89b32dfa35556128",
       "expected_diagnostics": [
         {
-          "code": "SYN_UNEXPECTED_TOKEN",
+          "code": "PS-SIN-05",
           "stage": "syntax",
           "line": 4,
           "column": 1
         },
         {
-          "code": "SYN_UNEXPECTED_TOKEN",
+          "code": "PS-SIN-01",
           "stage": "syntax",
           "line": 5,
           "column": 1
@@ -718,13 +718,13 @@
       ],
       "actual_diagnostics": [
         {
-          "code": "SYN_UNEXPECTED_TOKEN",
+          "code": "PS-SIN-05",
           "stage": "syntax",
           "line": 4,
           "column": 1
         },
         {
-          "code": "SYN_UNEXPECTED_TOKEN",
+          "code": "PS-SIN-01",
           "stage": "syntax",
           "line": 5,
           "column": 1
@@ -732,7 +732,7 @@
       ],
       "diagnostic_messages": [
         {
-          "code": "SYN_UNEXPECTED_TOKEN",
+          "code": "PS-SIN-05",
           "stage": "syntax",
           "severity": "error",
           "line": 4,
@@ -742,7 +742,7 @@
           "message": "Falta FinSi para cerrar Si."
         },
         {
-          "code": "SYN_UNEXPECTED_TOKEN",
+          "code": "PS-SIN-01",
           "stage": "syntax",
           "severity": "error",
           "line": 5,
@@ -759,7 +759,7 @@
       "source_hash": "84033f5d3f56b7aa1af625ab43bd86df651a30fe3ddafb993fa082891da8d0ad",
       "expected_diagnostics": [
         {
-          "code": "SEM_UNDEFINED_IDENTIFIER",
+          "code": "PS-SEM-01",
           "stage": "semantic",
           "line": 2,
           "column": 10
@@ -767,7 +767,7 @@
       ],
       "actual_diagnostics": [
         {
-          "code": "SEM_UNDEFINED_IDENTIFIER",
+          "code": "PS-SEM-01",
           "stage": "semantic",
           "line": 2,
           "column": 10
@@ -775,7 +775,7 @@
       ],
       "diagnostic_messages": [
         {
-          "code": "SEM_UNDEFINED_IDENTIFIER",
+          "code": "PS-SEM-01",
           "stage": "semantic",
           "severity": "error",
           "line": 2,
@@ -792,7 +792,7 @@
       "source_hash": "a1cf111adcf6bee0a8287fddc24f6ffca15d46d859b63cef8bec6d68ac7cc713",
       "expected_diagnostics": [
         {
-          "code": "SEM_TYPE_MISMATCH",
+          "code": "PS-SEM-03",
           "stage": "semantic",
           "line": 2,
           "column": 4
@@ -800,7 +800,7 @@
       ],
       "actual_diagnostics": [
         {
-          "code": "SEM_TYPE_MISMATCH",
+          "code": "PS-SEM-03",
           "stage": "semantic",
           "line": 2,
           "column": 4
@@ -808,7 +808,7 @@
       ],
       "diagnostic_messages": [
         {
-          "code": "SEM_TYPE_MISMATCH",
+          "code": "PS-SEM-03",
           "stage": "semantic",
           "severity": "error",
           "line": 2,
@@ -825,7 +825,7 @@
       "source_hash": "2601708d33a1191b6e4500b5d63c915c3b79df00f779bc2c18ddbdd4a803e609",
       "expected_diagnostics": [
         {
-          "code": "SEM_DIV_ZERO",
+          "code": "PS-SEM-12",
           "stage": "semantic",
           "line": 2,
           "column": 18
@@ -833,7 +833,7 @@
       ],
       "actual_diagnostics": [
         {
-          "code": "SEM_DIV_ZERO",
+          "code": "PS-SEM-12",
           "stage": "semantic",
           "line": 2,
           "column": 18
@@ -841,7 +841,7 @@
       ],
       "diagnostic_messages": [
         {
-          "code": "SEM_DIV_ZERO",
+          "code": "PS-SEM-12",
           "stage": "semantic",
           "severity": "error",
           "line": 2,
@@ -858,7 +858,7 @@
       "source_hash": "978ae6af03c703ec69677f31aed8a965695dd40213be3ea7ab171fd8978bf000",
       "expected_diagnostics": [
         {
-          "code": "SEM_UNINITIALIZED",
+          "code": "PS-SEM-02",
           "stage": "semantic",
           "line": 5,
           "column": 10
@@ -866,7 +866,7 @@
       ],
       "actual_diagnostics": [
         {
-          "code": "SEM_UNINITIALIZED",
+          "code": "PS-SEM-02",
           "stage": "semantic",
           "line": 5,
           "column": 10
@@ -874,7 +874,7 @@
       ],
       "diagnostic_messages": [
         {
-          "code": "SEM_UNINITIALIZED",
+          "code": "PS-SEM-02",
           "stage": "semantic",
           "severity": "error",
           "line": 5,
@@ -891,7 +891,7 @@
       "source_hash": "14c9c580cced9c187855f52404ef2d538aefaa21b24f843faf465da89784c487",
       "expected_diagnostics": [
         {
-          "code": "SEM_TYPE_MISMATCH",
+          "code": "PS-SEM-03",
           "stage": "semantic",
           "line": 3,
           "column": 10
@@ -899,7 +899,7 @@
       ],
       "actual_diagnostics": [
         {
-          "code": "SEM_TYPE_MISMATCH",
+          "code": "PS-SEM-03",
           "stage": "semantic",
           "line": 3,
           "column": 10
@@ -907,7 +907,7 @@
       ],
       "diagnostic_messages": [
         {
-          "code": "SEM_TYPE_MISMATCH",
+          "code": "PS-SEM-03",
           "stage": "semantic",
           "severity": "error",
           "line": 3,
@@ -926,22 +926,22 @@
       "inputs": [
         "0"
       ],
-      "expected_error_code": "RUN_DIV_ZERO",
+      "expected_error_code": "PS-EJE-08",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_DIV_ZERO",
-      "duration_ms": 629.367712000203,
+      "error_code": "PS-EJE-08",
+      "duration_ms": 162.06113999987792,
       "source_hash": "1dbcbba4e396abb2d5ec17a0bb0ec9a4c00eca14e084b418a5b56a1cc0cb5b43",
-      "artifact_hash": "d4aff0ca985f7c60de246ebdb214d0fa2d68973149bf8e6d83ee478e4caa91bd",
+      "artifact_hash": "afc82a5926f107573f30fe4f3f321fad830c9d088ab3ad27a17be2c5fbd72101",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_DIV_ZERO",
+        "code": "PS-EJE-08",
         "line": 3,
         "column": 13,
         "message": "División entre cero."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_DIV_ZERO\", \"line\": 3, \"column\": 13, \"message\": \"División entre cero.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-08\", \"line\": 3, \"column\": 13, \"message\": \"División entre cero.\"}\n",
       "passed": true
     },
     {
@@ -950,22 +950,22 @@
       "inputs": [
         "0"
       ],
-      "expected_error_code": "RUN_DIV_ZERO",
+      "expected_error_code": "PS-EJE-08",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_DIV_ZERO",
-      "duration_ms": 547.2015590003139,
+      "error_code": "PS-EJE-08",
+      "duration_ms": 148.2113179999942,
       "source_hash": "1dbcbba4e396abb2d5ec17a0bb0ec9a4c00eca14e084b418a5b56a1cc0cb5b43",
-      "artifact_hash": "94c17b110f48e531613206d7da414c3d78d93fd1125aa807a3e028c2fcf2eb64",
+      "artifact_hash": "30c07496683e51c4c63182223e5cc25451f3848c0bff20db7887a0b81b7a4221",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_DIV_ZERO",
+        "code": "PS-EJE-08",
         "line": 3,
         "column": 13,
         "message": "División entre cero."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_DIV_ZERO\",\"line\":3,\"column\":13,\"message\":\"División entre cero.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-08\",\"line\":3,\"column\":13,\"message\":\"División entre cero.\"}\n",
       "passed": true
     },
     {
@@ -974,22 +974,22 @@
       "inputs": [
         "3"
       ],
-      "expected_error_code": "RUN_BOUNDS",
+      "expected_error_code": "PS-EJE-06",
       "expected_error_line": 4,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_BOUNDS",
-      "duration_ms": 616.9722159993398,
+      "error_code": "PS-EJE-06",
+      "duration_ms": 166.86897999989014,
       "source_hash": "6970a878275fdd962bcd3f8cd201c14928c23b08d1f1c4eb3e37968c79521e66",
-      "artifact_hash": "f2d3074973bf6459e76aa1155a6dda60388041c9bdf4afc03ae7f5a55c923820",
+      "artifact_hash": "93a14dc0aeec902222397fc299971f70f5ae21b4fea7c748f1a34eff76f345ba",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_BOUNDS",
+        "code": "PS-EJE-06",
         "line": 4,
         "column": 10,
         "message": "Índice fuera del rango 1..2."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_BOUNDS\", \"line\": 4, \"column\": 10, \"message\": \"Índice fuera del rango 1..2.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-06\", \"line\": 4, \"column\": 10, \"message\": \"Índice fuera del rango 1..2.\"}\n",
       "passed": true
     },
     {
@@ -998,66 +998,66 @@
       "inputs": [
         "3"
       ],
-      "expected_error_code": "RUN_BOUNDS",
+      "expected_error_code": "PS-EJE-06",
       "expected_error_line": 4,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_BOUNDS",
-      "duration_ms": 551.7356689997541,
+      "error_code": "PS-EJE-06",
+      "duration_ms": 143.09744299998783,
       "source_hash": "6970a878275fdd962bcd3f8cd201c14928c23b08d1f1c4eb3e37968c79521e66",
-      "artifact_hash": "0997fc2d8a4f77a691896721d86e8eaa0d97636a19032bdfb12cc46255d56e8c",
+      "artifact_hash": "fb60539a06442efadd45a2a4ba4ffd87b77899768c0d3ab998d6b7211c5399ed",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_BOUNDS",
+        "code": "PS-EJE-06",
         "line": 4,
         "column": 10,
         "message": "Índice fuera del rango 1..2."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_BOUNDS\",\"line\":4,\"column\":10,\"message\":\"Índice fuera del rango 1..2.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-06\",\"line\":4,\"column\":10,\"message\":\"Índice fuera del rango 1..2.\"}\n",
       "passed": true
     },
     {
       "id": "R03-uninitialized-array-value",
       "target": "python",
       "inputs": [],
-      "expected_error_code": "RUN_UNINITIALIZED",
+      "expected_error_code": "PS-EJE-07",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_UNINITIALIZED",
-      "duration_ms": 667.3157479999645,
+      "error_code": "PS-EJE-07",
+      "duration_ms": 163.86013999999705,
       "source_hash": "53a886a06ab43839910e91b1114c8d298e19a17729835f65fb0651fba0fa9242",
-      "artifact_hash": "19e66b8c836f919faf29660cec2f6b564c1e5a18361c4eb5a0e31dc88f1ea65a",
+      "artifact_hash": "82fa4ecd0cd0dcc57722929171f3fa84f68ff0b5da75500f6ce4e04b13b23ba0",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_UNINITIALIZED",
+        "code": "PS-EJE-07",
         "line": 3,
         "column": 10,
         "message": "La posición del arreglo no se ha inicializado."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_UNINITIALIZED\", \"line\": 3, \"column\": 10, \"message\": \"La posición del arreglo no se ha inicializado.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-07\", \"line\": 3, \"column\": 10, \"message\": \"La posición del arreglo no se ha inicializado.\"}\n",
       "passed": true
     },
     {
       "id": "R03-uninitialized-array-value",
       "target": "javascript",
       "inputs": [],
-      "expected_error_code": "RUN_UNINITIALIZED",
+      "expected_error_code": "PS-EJE-07",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_UNINITIALIZED",
-      "duration_ms": 531.4712310000687,
+      "error_code": "PS-EJE-07",
+      "duration_ms": 189.4539850000001,
       "source_hash": "53a886a06ab43839910e91b1114c8d298e19a17729835f65fb0651fba0fa9242",
-      "artifact_hash": "a7edfaaec3e540434b605881ef0473c1b3e01b1df6e6d0da4f247298a0bc5719",
+      "artifact_hash": "78d666fc7e4bb71e2f5083327d3404b79d143acf8f1257a88f71ec57905834e0",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_UNINITIALIZED",
+        "code": "PS-EJE-07",
         "line": 3,
         "column": 10,
         "message": "La posición del arreglo no se ha inicializado."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_UNINITIALIZED\",\"line\":3,\"column\":10,\"message\":\"La posición del arreglo no se ha inicializado.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-07\",\"line\":3,\"column\":10,\"message\":\"La posición del arreglo no se ha inicializado.\"}\n",
       "passed": true
     },
     {
@@ -1066,22 +1066,22 @@
       "inputs": [
         "0"
       ],
-      "expected_error_code": "RUN_INVALID_DIMENSION",
+      "expected_error_code": "PS-EJE-05",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_INVALID_DIMENSION",
-      "duration_ms": 575.9277369998017,
+      "error_code": "PS-EJE-05",
+      "duration_ms": 166.12653699985458,
       "source_hash": "d3b2cb0c607ab6712dd428d6b846cf9c362e3ef0ed2e821faf360b285cb39b05",
-      "artifact_hash": "c5d7f9c9be314b3066dfe735715a1c2f0322759ee447105b2faf20bc16aee8a2",
+      "artifact_hash": "d7db567dc0d8141659c97f104450c59b899992dca7cb1c749336a9677573807e",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_INVALID_DIMENSION",
+        "code": "PS-EJE-05",
         "line": 3,
         "column": 1,
         "message": "Dimension requiere un tamaño positivo."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_INVALID_DIMENSION\", \"line\": 3, \"column\": 1, \"message\": \"Dimension requiere un tamaño positivo.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-05\", \"line\": 3, \"column\": 1, \"message\": \"Dimension requiere un tamaño positivo.\"}\n",
       "passed": true
     },
     {
@@ -1090,22 +1090,22 @@
       "inputs": [
         "0"
       ],
-      "expected_error_code": "RUN_INVALID_DIMENSION",
+      "expected_error_code": "PS-EJE-05",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_INVALID_DIMENSION",
-      "duration_ms": 564.528146000157,
+      "error_code": "PS-EJE-05",
+      "duration_ms": 134.83116699990205,
       "source_hash": "d3b2cb0c607ab6712dd428d6b846cf9c362e3ef0ed2e821faf360b285cb39b05",
-      "artifact_hash": "db86dc80f72f912dc9c9dc670f9fd9edea39bd43739189cfdf5c23c61e477f9e",
+      "artifact_hash": "93e7d4438b035ef69d0ec7a7542dee3a648e682fa0e55eeb822bbf215da3eb29",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_INVALID_DIMENSION",
+        "code": "PS-EJE-05",
         "line": 3,
         "column": 1,
         "message": "Dimension requiere un tamaño positivo."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_INVALID_DIMENSION\",\"line\":3,\"column\":1,\"message\":\"Dimension requiere un tamaño positivo.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-05\",\"line\":3,\"column\":1,\"message\":\"Dimension requiere un tamaño positivo.\"}\n",
       "passed": true
     },
     {
@@ -1114,22 +1114,22 @@
       "inputs": [
         "-1"
       ],
-      "expected_error_code": "RUN_INVALID_DIMENSION",
+      "expected_error_code": "PS-EJE-05",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_INVALID_DIMENSION",
-      "duration_ms": 614.1483279998283,
+      "error_code": "PS-EJE-05",
+      "duration_ms": 221.50000999999975,
       "source_hash": "d3b2cb0c607ab6712dd428d6b846cf9c362e3ef0ed2e821faf360b285cb39b05",
-      "artifact_hash": "c5d7f9c9be314b3066dfe735715a1c2f0322759ee447105b2faf20bc16aee8a2",
+      "artifact_hash": "d7db567dc0d8141659c97f104450c59b899992dca7cb1c749336a9677573807e",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_INVALID_DIMENSION",
+        "code": "PS-EJE-05",
         "line": 3,
         "column": 1,
         "message": "Dimension requiere un tamaño positivo."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_INVALID_DIMENSION\", \"line\": 3, \"column\": 1, \"message\": \"Dimension requiere un tamaño positivo.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-05\", \"line\": 3, \"column\": 1, \"message\": \"Dimension requiere un tamaño positivo.\"}\n",
       "passed": true
     },
     {
@@ -1138,22 +1138,22 @@
       "inputs": [
         "-1"
       ],
-      "expected_error_code": "RUN_INVALID_DIMENSION",
+      "expected_error_code": "PS-EJE-05",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_INVALID_DIMENSION",
-      "duration_ms": 558.4626260006189,
+      "error_code": "PS-EJE-05",
+      "duration_ms": 122.79469199984305,
       "source_hash": "d3b2cb0c607ab6712dd428d6b846cf9c362e3ef0ed2e821faf360b285cb39b05",
-      "artifact_hash": "db86dc80f72f912dc9c9dc670f9fd9edea39bd43739189cfdf5c23c61e477f9e",
+      "artifact_hash": "93e7d4438b035ef69d0ec7a7542dee3a648e682fa0e55eeb822bbf215da3eb29",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_INVALID_DIMENSION",
+        "code": "PS-EJE-05",
         "line": 3,
         "column": 1,
         "message": "Dimension requiere un tamaño positivo."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_INVALID_DIMENSION\",\"line\":3,\"column\":1,\"message\":\"Dimension requiere un tamaño positivo.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-05\",\"line\":3,\"column\":1,\"message\":\"Dimension requiere un tamaño positivo.\"}\n",
       "passed": true
     },
     {
@@ -1162,22 +1162,22 @@
       "inputs": [
         "abc"
       ],
-      "expected_error_code": "RUN_INPUT_INVALID",
+      "expected_error_code": "PS-EJE-02",
       "expected_error_line": 2,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_INPUT_INVALID",
-      "duration_ms": 647.2551490005571,
+      "error_code": "PS-EJE-02",
+      "duration_ms": 163.9011419997587,
       "source_hash": "ebd67d2079eb7704d2a76438a39ff9325d2c780bc8b7cebd0db8fce2d97acb6a",
-      "artifact_hash": "23e6bef9eed677e367fc622a88b1036ad7b726f38ce33242ca970b784ef8861a",
+      "artifact_hash": "e34cfbf741bfb3e189d382657f37db4677744989cadb76487cf0da3039af78f9",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_INPUT_INVALID",
+        "code": "PS-EJE-02",
         "line": 2,
         "column": 1,
         "message": "Se esperaba un número decimal finito."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_INPUT_INVALID\", \"line\": 2, \"column\": 1, \"message\": \"Se esperaba un número decimal finito.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-02\", \"line\": 2, \"column\": 1, \"message\": \"Se esperaba un número decimal finito.\"}\n",
       "passed": true
     },
     {
@@ -1186,66 +1186,66 @@
       "inputs": [
         "abc"
       ],
-      "expected_error_code": "RUN_INPUT_INVALID",
+      "expected_error_code": "PS-EJE-02",
       "expected_error_line": 2,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_INPUT_INVALID",
-      "duration_ms": 593.6480519994802,
+      "error_code": "PS-EJE-02",
+      "duration_ms": 136.25678700009303,
       "source_hash": "ebd67d2079eb7704d2a76438a39ff9325d2c780bc8b7cebd0db8fce2d97acb6a",
-      "artifact_hash": "493994cccf063c43deb84fd7f1e61e04e2266d9d77b26f99c92cd60be0200d0f",
+      "artifact_hash": "f5948c28e46f8b6fab83e42a98f3713f811fbf8a5fd146de4e82ba395903d844",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_INPUT_INVALID",
+        "code": "PS-EJE-02",
         "line": 2,
         "column": 1,
         "message": "Se esperaba un número decimal finito."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_INPUT_INVALID\",\"line\":2,\"column\":1,\"message\":\"Se esperaba un número decimal finito.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-02\",\"line\":2,\"column\":1,\"message\":\"Se esperaba un número decimal finito.\"}\n",
       "passed": true
     },
     {
       "id": "R07-nonfinite-operation",
       "target": "python",
       "inputs": [],
-      "expected_error_code": "RUN_NONFINITE",
+      "expected_error_code": "PS-EJE-03",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_NONFINITE",
-      "duration_ms": 657.8932359998362,
+      "error_code": "PS-EJE-03",
+      "duration_ms": 172.688307000044,
       "source_hash": "7994cfac83c2530563f0a6922822c978704bdcc385726546ac8516183c4b7fd4",
-      "artifact_hash": "d3b9848bd85db17794d5b640a35efa5073186f7f199632176e2ebe8ca3da499c",
+      "artifact_hash": "5c58cd9c1574ba6fae6b7e4846c1a728ac135717a6b53ded5047677018bd85b3",
       "runtime_version": "3.12.14",
       "actual_diagnostic": {
-        "code": "RUN_NONFINITE",
+        "code": "PS-EJE-03",
         "line": 3,
         "column": 10,
         "message": "La operación produjo un número no finito."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"RUN_NONFINITE\", \"line\": 3, \"column\": 10, \"message\": \"La operación produjo un número no finito.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\": \"PS-EJE-03\", \"line\": 3, \"column\": 10, \"message\": \"La operación produjo un número no finito.\"}\n",
       "passed": true
     },
     {
       "id": "R07-nonfinite-operation",
       "target": "javascript",
       "inputs": [],
-      "expected_error_code": "RUN_NONFINITE",
+      "expected_error_code": "PS-EJE-03",
       "expected_error_line": 3,
       "status": "runtime_error",
       "exit_code": 70,
-      "error_code": "RUN_NONFINITE",
-      "duration_ms": 586.0044860000926,
+      "error_code": "PS-EJE-03",
+      "duration_ms": 129.59740699989197,
       "source_hash": "7994cfac83c2530563f0a6922822c978704bdcc385726546ac8516183c4b7fd4",
-      "artifact_hash": "cee24836c8272e1e5903ec612327876c2c73538e398803b3465b6290acaf60a5",
+      "artifact_hash": "d2e40330f1418805bce9c4ad4e6fcbaf531ed1faec5cce40c228baaa9a18db3e",
       "runtime_version": "v22.22.2",
       "actual_diagnostic": {
-        "code": "RUN_NONFINITE",
+        "code": "PS-EJE-03",
         "line": 3,
         "column": 10,
         "message": "La operación produjo un número no finito."
       },
-      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"RUN_NONFINITE\",\"line\":3,\"column\":10,\"message\":\"La operación produjo un número no finito.\"}\n",
+      "stderr": "PSEUDO_RUNTIME_ERROR {\"code\":\"PS-EJE-03\",\"line\":3,\"column\":10,\"message\":\"La operación produjo un número no finito.\"}\n",
       "passed": true
     }
   ]

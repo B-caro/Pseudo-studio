@@ -57,53 +57,53 @@
       "id": "N01-missing-terminator",
       "source": "invalid/missing_terminator.psc",
       "expected_diagnostics": [
-        {"code": "SYN_UNEXPECTED_TOKEN", "stage": "syntax", "line": 4, "column": 1},
-        {"code": "SYN_UNEXPECTED_TOKEN", "stage": "syntax", "line": 5, "column": 1}
+        {"code": "PS-SIN-05", "stage": "syntax", "line": 4, "column": 1},
+        {"code": "PS-SIN-01", "stage": "syntax", "line": 5, "column": 1}
       ]
     },
     {
       "id": "N02-undefined-identifier",
       "source": "invalid/undefined_identifier.psc",
       "expected_diagnostics": [
-        {"code": "SEM_UNDEFINED_IDENTIFIER", "stage": "semantic", "line": 2, "column": 10}
+        {"code": "PS-SEM-01", "stage": "semantic", "line": 2, "column": 10}
       ]
     },
     {
       "id": "N03-invalid-condition-type",
       "source": "invalid/invalid_condition_type.psc",
       "expected_diagnostics": [
-        {"code": "SEM_TYPE_MISMATCH", "stage": "semantic", "line": 2, "column": 4}
+        {"code": "PS-SEM-03", "stage": "semantic", "line": 2, "column": 4}
       ]
     },
     {
       "id": "N04-constant-division-by-zero",
       "source": "invalid/constant_division_by_zero.psc",
       "expected_diagnostics": [
-        {"code": "SEM_DIV_ZERO", "stage": "semantic", "line": 2, "column": 18}
+        {"code": "PS-SEM-12", "stage": "semantic", "line": 2, "column": 18}
       ]
     },
     {
       "id": "N05-uninitialized-branch-variable",
       "source": "invalid/uninitialized_branch_variable.psc",
       "expected_diagnostics": [
-        {"code": "SEM_UNINITIALIZED", "stage": "semantic", "line": 5, "column": 10}
+        {"code": "PS-SEM-02", "stage": "semantic", "line": 5, "column": 10}
       ]
     },
     {
       "id": "N06-string-function-wrong-argument-type",
       "source": "invalid/string_function_wrong_argument.psc",
       "expected_diagnostics": [
-        {"code": "SEM_TYPE_MISMATCH", "stage": "semantic", "line": 3, "column": 10}
+        {"code": "PS-SEM-03", "stage": "semantic", "line": 3, "column": 10}
       ]
     }
   ],
   "runtime_error_programs": [
-    {"id": "R01-division-by-zero", "source": "runtime-errors/division_by_zero.psc", "inputs": ["0"], "error_code": "RUN_DIV_ZERO", "error_line": 3},
-    {"id": "R02-array-bounds", "source": "runtime-errors/array_bounds.psc", "inputs": ["3"], "error_code": "RUN_BOUNDS", "error_line": 4},
-    {"id": "R03-uninitialized-array-value", "source": "runtime-errors/uninitialized_array_value.psc", "inputs": [], "error_code": "RUN_UNINITIALIZED", "error_line": 3},
-    {"id": "R04-zero-dynamic-dimension", "source": "runtime-errors/invalid_dimension.psc", "inputs": ["0"], "error_code": "RUN_INVALID_DIMENSION", "error_line": 3},
-    {"id": "R06-negative-dynamic-dimension", "source": "runtime-errors/invalid_dimension.psc", "inputs": ["-1"], "error_code": "RUN_INVALID_DIMENSION", "error_line": 3},
-    {"id": "R05-invalid-numeric-input", "source": "runtime-errors/invalid_numeric_input.psc", "inputs": ["abc"], "error_code": "RUN_INPUT_INVALID", "error_line": 2},
-    {"id": "R07-nonfinite-operation", "source": "runtime-errors/nonfinite_operation.psc", "inputs": [], "error_code": "RUN_NONFINITE", "error_line": 3}
+    {"id": "R01-division-by-zero", "source": "runtime-errors/division_by_zero.psc", "inputs": ["0"], "error_code": "PS-EJE-08", "error_line": 3},
+    {"id": "R02-array-bounds", "source": "runtime-errors/array_bounds.psc", "inputs": ["3"], "error_code": "PS-EJE-06", "error_line": 4},
+    {"id": "R03-uninitialized-array-value", "source": "runtime-errors/uninitialized_array_value.psc", "inputs": [], "error_code": "PS-EJE-07", "error_line": 3},
+    {"id": "R04-zero-dynamic-dimension", "source": "runtime-errors/invalid_dimension.psc", "inputs": ["0"], "error_code": "PS-EJE-05", "error_line": 3},
+    {"id": "R06-negative-dynamic-dimension", "source": "runtime-errors/invalid_dimension.psc", "inputs": ["-1"], "error_code": "PS-EJE-05", "error_line": 3},
+    {"id": "R05-invalid-numeric-input", "source": "runtime-errors/invalid_numeric_input.psc", "inputs": ["abc"], "error_code": "PS-EJE-02", "error_line": 2},
+    {"id": "R07-nonfinite-operation", "source": "runtime-errors/nonfinite_operation.psc", "inputs": [], "error_code": "PS-EJE-03", "error_line": 3}
   ]
 }

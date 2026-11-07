@@ -1,8 +1,8 @@
 # Estado de implementación — Pseudo / Studio
 
-**Actualizado:** 2026-10-24
+**Actualizado:** 2026-11-06
 **Hito actual:** cierre técnico C08 verificado; C09 preparado con revisión editorial/PDF y ensayos humanos todavía pendientes.
-**Revalidación vigente:** `manage.py verify/start/smoke/stop` pasa con Docker Desktop VM. Suite backend 94 tests + 91 subtests, E2E Playwright 10/10, build, Ruff, A–E 30/30 OCI y ampliados 54/54 pasan; la consola y ambos runtimes se detuvieron tras la validación. A/B manual adicional: 12/12 en Python/Node locales.
+**Revalidación vigente:** `manage.py verify/start/smoke/stop` pasa con Docker Desktop VM. Suite backend 94 tests + 91 subtests, E2E Playwright 10/10, build, Ruff, A–E 30/30 OCI y ampliados 54/54 pasan; la consola y ambos runtimes se detuvieron tras la validación. A/B manual adicional: 12/12 en Python/Node locales. El 2026-11-06 se repitieron la suite backend (94+91) y la aceptación OCI (30/30 y 54/54) con el catálogo `PS` en Docker rootless sobre Linux; Playwright no se repitió en esa corrida (detalle en `docs/VALIDATION_REPORT.md`).
 **Plan de cierre fases 2/3:** C00–C06 y los criterios técnicos ejecutables de C07–C08 están verificados en `docs/PLAN_CIERRE_FASES_2_3.md`. Quedan C07 render/revisión DOCX y C08 bootstrap desde instalación limpia; C09 tiene paquete reproducible, pero no certifica paginación final ni defensa humana.
 **RF implementados y probados:** 29 / 29 en flujos locales automatizados; la evidencia individual está en `docs/TRACEABILITY.md`. Esto no implica cierre de todos los RNF ni aceptación académica final.
 **RNF:** 10 verificados, 2 parciales (auditoría manual de accesibilidad y cobertura macOS/Linux rootless). CI remoto sigue dispensado y sin resultado registrado.
@@ -202,7 +202,7 @@ Los servicios no se presentan como instalados o disponibles por el hecho de exis
 | P11-A1 | [x] Verificado | A/1: inputs `4,2,3` → `El resultado es: 16` tanto PY como JS. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
 | P11-A2 | [x] Verificado | A/2: inputs `10,5,2` → `El resultado es: 28` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
 | P11-A3 | [x] Verificado | A/3: inputs `6,3,4` → `El resultado es: 34` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
-| P11-A4 | [x] Verificado | A/negativo: `b=0` no aborta la API; produce `RUN_DIV_ZERO` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
+| P11-A4 | [x] Verificado | A/negativo: `b=0` no aborta la API; produce `PS-EJE-08` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
 | P11-B1 | [x] Verificado | B/1: `8,80` → `Aprobado` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
 | P11-B2 | [x] Verificado | B/2: `7,60` → `Reprobado por asistencia` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |
 | P11-B3 | [x] Verificado | B/3: `4,90` → `Reprobado por nota` en ambos. | 30 ejecuciones OCI reales desde instalación limpia | reports/clean-install-acceptance-results.json/.md: salida, error, input, status, duración y hashes | 415b54d | — |

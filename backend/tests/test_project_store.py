@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.projects.store import ProjectConflict, ProjectNotFound, ProjectStore
+from backend.projects.store import ProjectStore, PseudoProjectConflict, PseudoProjectNotFound
 
 
 class ProjectStoreTests(unittest.TestCase):
@@ -20,12 +20,12 @@ class ProjectStoreTests(unittest.TestCase):
         updated = self.store.update_project(project["id"], 1, name="Suma 2", source="Inicio\nEscribir 2\nFin\n")
         self.assertEqual((updated["name"], updated["version"]), ("Suma 2", 2))
         self.assertNotEqual(project["source_hash"], updated["source_hash"])
-        with self.assertRaises(ProjectConflict):
+        with self.assertRaises(PseudoProjectConflict):
             self.store.update_project(project["id"], 1, name="stale", source="")
         duplicate = self.store.duplicate_project(project["id"])
         self.assertEqual(duplicate["source"], updated["source"])
         self.store.delete_project(project["id"])
-        with self.assertRaises(ProjectNotFound):
+        with self.assertRaises(PseudoProjectNotFound):
             self.store.get_project(project["id"])
 
     def test_backup_restores_projects_and_run_history_excludes_input_values(self) -> None:

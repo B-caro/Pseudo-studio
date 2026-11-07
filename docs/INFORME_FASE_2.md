@@ -31,7 +31,7 @@ Los ámbitos implementados son global y uno por función. Las variables nacen po
 
 ## 3. Gestor de errores
 
-Los diagnósticos contienen fase, código, severidad, mensaje, span y sugerencia. Los errores léxicos señalan caracteres/números/cadenas; los sintácticos señalan tokens o cierres faltantes; los semánticos señalan nombres, tipos, inicialización, funciones, dimensiones o división constante entre cero. Los hints ahora proponen acciones concretas por código y el parser usa la construcción esperada cuando conoce el token faltante.
+Los diagnósticos contienen fase, código, severidad, mensaje, span y sugerencia. Los códigos y las excepciones del proyecto usan la nomenclatura propia `PS-<bloque>-<número>` y el prefijo `Pseudo`; el catálogo completo está en [CATALOGO_ERRORES.md](CATALOGO_ERRORES.md). Los errores léxicos señalan caracteres/números/cadenas; los sintácticos señalan tokens o cierres faltantes; los semánticos señalan nombres, tipos, inicialización, funciones, dimensiones o división constante entre cero. Los hints ahora proponen acciones concretas por código y el parser usa la construcción esperada cuando conoce el token faltante.
 
 La recuperación se sincroniza en saltos de línea y terminadores de bloque. La regresión anidada comprueba dos errores sintácticos independientes y uno léxico en un solo programa. `compile_source` conserva el resultado de análisis, marca `translatable=false` y deja `artifacts` vacío ante errores. La UI enfoca el span; para caracteres fuera del plano multilingüe, convierte offsets de puntos de código Python a UTF-16 antes de seleccionar en CodeMirror.
 
