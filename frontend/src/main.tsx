@@ -16,6 +16,9 @@ type CompileResult = {
 };
 type Project = { id: string; name: string; source: string; source_hash: string; version: number; updated_at: string };
 type NavTab = "editor" | "translate" | "equivalences" | "console" | "tests" | "projects" | "defense" | "help";
+type Target = "python" | "javascript";
+const ALL_TARGETS: Target[] = ["python", "javascript"];
+const TARGET_NAMES: Record<Target, string> = { python: "Python 3", javascript: "JavaScript" };
 type Run = { run_id: string; target: string; status: string; stdout: string; stderr: string; exit_code: number | null; duration_ms: number; error_code: string | null; source_hash: string; artifact_hash: string; runtime_version: string };
 type EditableTestCase = { id: string; inputs: string; expected_stdout: string };
 
@@ -156,6 +159,7 @@ function App() {
   const [translation, setTranslation] = useState<CompileResult | null>(null);
   const [translationRevision, setTranslationRevision] = useState(-1);
   const [codeView, setCodeView] = useState<"complete" | "program">("complete");
+  const [visibleTargets, setVisibleTargets] = useState<Target[]>(ALL_TARGETS);
   const [selectedInspector, setSelectedInspector] = useState<"tokens" | "ast" | "symbols" | "diagnostics" | "phases">("tokens");
   const [revision, setRevision] = useState(0);
   const [health, setHealth] = useState<Record<string, any> | null>(null);
@@ -205,6 +209,18 @@ function App() {
     setNotice("");
     localStorage.setItem("pseudo-studio:draft", value);
   }, []);
+
+  const toggleTarget = (target: Target) => {
+    if (visibleTargets.includes(target)) {
+      if (visibleTargets.length === 1) {
+        setNotice("Mantén al menos un destino visible.");
+        return;
+      }
+      setVisibleTargets(visibleTargets.filter((item) => item !== target));
+      return;
+    }
+    setVisibleTargets(ALL_TARGETS.filter((item) => visibleTargets.includes(item) || item === target));
+  };
 
   const analyze = useCallback(async () => {
     setBusy("analyze");
@@ -736,8 +752,21 @@ function App() {
       </section>}
 
       {tab === "translate" && <section className="subpage">
-        <div className="section-heading"><div><div className="eyebrow">GENERACIÓN DESDE AST VALIDADO</div><h1>Dos destinos, una fuente.</h1><p>{translation ? `Hash de entrada ${translation.source_hash}` : "Traduce el texto actual a código ejecutable y autocontenido."}{translationIsStale && <strong className="stale-inline"> · desactualizado</strong>}</p></div><div className="heading-actions"><button className="button button-light" onClick={() => void translate()} disabled={!sourceReady || Boolean(busy)}>↻ Generar código</button><button className="button button-accent" onClick={() => void exportArtifact("source")} disabled={!sourceReady}>Descargar .psc ↓</button></div></div>
-        {!translation && <div className="empty-card"><strong>Generación pendiente</strong><p>El backend valida la fuente, construye el AST y genera los dos artefactos a partir de él.</p><button className="button button-accent" onClick={() => void translate()} disabled={!sourceReady || Boolean(busy) || currentCompileInvalid}>Traducir fuente actual</button></div>}
+        <div className="section-heading"><div><div className="eyebrow">GENERACIÓN DESDE AST VALIDADO</div><h1>{visibleTargets.length === ALL_TARGETS.length ? "Dos destinos, una fuente." : "Un destino, una fuente."}</h1><p>{translation ? `Hash de entrada ${translation.source_hash}` : "Traduce el texto actual a código ejecutable y autocontenido."}{translationIsStale && <strong className="stale-inline"> · desactualizado</strong>}</p></div><div className="heading-actions"><button className="button button-light" onClick={() => void translate()} disabled={!sourceReady || Boolean(busy)}>↻ Generar código</button><button className="button button-accent" onClick={() => void exportArtifact("source")} disabled={!sourceReady}>Descargar .psc ↓</button></div></div>
+        <div className="target-picker panel" role="group" aria-label="Destinos visibles">
+          <div><strong>Destinos visibles</strong><small>Activa uno o ambos; el panel muestra solo los que elijas.</small></div>
+          <div className="target-picker-options">
+            {ALL_TARGETS.map((target) => {
+              const active = visibleTargets.includes(target);
+              return <button key={target} type="button" className={`target-toggle ${active ? "active" : ""}`} aria-pressed={active} onClick={() => toggleTarget(target)}>
+                <span className={`runtime-icon runtime-icon-${target}`} aria-hidden="true">{target === "python" ? "Py" : "JS"}</span>
+                {TARGET_NAMES[target]}
+                <span className="target-toggle-mark" aria-hidden="true">{active ? "✓" : "+"}</span>
+              </button>;
+            })}
+          </div>
+        </div>
+        {!translation && <div className="empty-card"><strong>Generación pendiente</strong><p>El backend valida la fuente, construye el AST y genera el código ejecutable de cada destino.</p><button className="button button-accent" onClick={() => void translate()} disabled={!sourceReady || Boolean(busy) || currentCompileInvalid}>Traducir fuente actual</button></div>}
         {translation && <div className="generated-view-toolbar">
           <div><strong>Vista del código</strong><small>{codeView === "complete" ? "Archivo autónomo, con runtime y manejo de errores." : "Fragmento generado desde el AST, sin el runtime auxiliar."}</small></div>
           <div className="segmented code-view-segmented" role="group" aria-label="Vista del código traducido">
@@ -746,13 +775,13 @@ function App() {
           </div>
           {codeView === "program" && <p className="generated-view-note">Este fragmento puede usar funciones auxiliares del archivo completo. La descarga conserva el artefacto ejecutable.</p>}
         </div>}
-        {translation && <div className="code-comparison">
+        {translation && <div className="code-comparison" data-targets={visibleTargets.length}>
           <article className="panel code-pane source-pane">
             <div className="code-pane-head"><div><span className="runtime-icon source-icon">PSC</span><strong>Fuente actual</strong><small>{translation.source_hash.slice(0, 16)}</small></div><button className="button button-light" onClick={() => void exportArtifact("source")}>Descargar .psc ↓</button></div>
             <MappedCode code={source} mappings={[]} onSelect={() => { setTab("editor"); }} />
             <div className="code-pane-foot"><span>Span original · línea y columna</span><button className="text-button" onClick={() => { setTab("editor"); setSelectedInspector("tokens"); }}>Editar fuente ↗</button></div>
           </article>
-          {(["python", "javascript"] as const).map((target) => {
+          {visibleTargets.map((target) => {
             const artifact = translation.artifacts[target];
             const displayedCode = codeView === "complete" ? artifact.source : artifact.program_source ?? "";
             const displayedMap = codeView === "complete" ? artifact.source_map ?? [] : artifact.program_source_map ?? [];
