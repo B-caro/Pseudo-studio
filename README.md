@@ -83,5 +83,5 @@ El backend usa `data/projects.sqlite3`, WAL, transacciones y migraciones; la car
 - `frontend`: interfaz React/TypeScript/CodeMirror y Playwright E2E.
 - `examples`: fuente y entradas oficiales A–E.
 - `sandbox`: digests de imágenes y perfil seccomp fijado.
-- `docs`: gramática, trazabilidad, decisiones, manual y estado del plan.
+- `docs`: gramática, trazabilidad, decisiones, manual, catálogo de errores y estado del plan.
 - `reports`: resultados de aceptación y evidencia generada.

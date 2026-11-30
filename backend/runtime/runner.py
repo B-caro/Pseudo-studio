@@ -52,13 +52,13 @@ class RunResult:
         }
 
 
-class RunnerUnavailable(RuntimeError):
+class PseudoRunnerUnavailable(RuntimeError):
     def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
         super().__init__(message)
         self.details = details or {}
 
 
-class RunnerBusy(RuntimeError):
+class PseudoRunnerBusy(RuntimeError):
     pass
 
 
@@ -288,9 +288,9 @@ class OciRunner:
                 raise ValueError("Cada entrada debe ocupar una sola línea.")
         readiness = self.status()
         if not readiness["available"]:
-            raise RunnerUnavailable("RUN_SANDBOX_UNAVAILABLE", readiness)
+            raise PseudoRunnerUnavailable("PS-EJE-16", readiness)
         if not self._run_slots.acquire(blocking=False):
-            raise RunnerBusy("RUN_CONCURRENCY_LIMIT")
+            raise PseudoRunnerBusy("PS-EJE-17")
         try:
             return self._run(target, code, inputs, source_hash, artifact_hash, interactive=False, run_id=run_id)
         finally:
@@ -308,12 +308,12 @@ class OciRunner:
             raise ValueError("Destino de runtime inválido.")
         readiness = await asyncio.to_thread(self.status)
         if not readiness["available"]:
-            raise RunnerUnavailable("RUN_SANDBOX_UNAVAILABLE", readiness)
+            raise PseudoRunnerUnavailable("PS-EJE-16", readiness)
         run_id = run_id or uuid.uuid4().hex
         if not all(char.isalnum() or char in "-_" for char in run_id):
             raise ValueError("run_id contiene caracteres no permitidos.")
         if not self._run_slots.acquire(blocking=False):
-            raise RunnerBusy("RUN_CONCURRENCY_LIMIT")
+            raise PseudoRunnerBusy("PS-EJE-17")
         container_name = f"pseudo-studio-{run_id[:16]}"
         temp_directory = tempfile.TemporaryDirectory(prefix="pseudo-studio-run-")
         workdir = Path(temp_directory.name)
@@ -344,7 +344,7 @@ class OciRunner:
                 self._active.pop(run_id, None)
             temp_directory.cleanup()
             self._run_slots.release()
-            raise RunnerUnavailable(f"No se pudo iniciar Docker: {error}") from error
+            raise PseudoRunnerUnavailable(f"No se pudo iniciar Docker: {error}") from error
         session = InteractiveSession(
             run_id,
             container_name,
@@ -386,15 +386,15 @@ class OciRunner:
         if session.forced_status:
             status, error_code = session.forced_status
         elif was_cancelled:
-            status, error_code = "cancelled", "RUN_CANCELLED"
+            status, error_code = "cancelled", "PS-EJE-14"
         elif exit_code == 70:
-            status, error_code = "runtime_error", self._runtime_error_code(session.stderr) or "RUN_RUNTIME_ERROR"
+            status, error_code = "runtime_error", self._runtime_error_code(session.stderr) or "PS-EJE-11"
         elif exit_code == 71:
-            status, error_code = "runtime_error", "RUN_INTERNAL"
+            status, error_code = "runtime_error", "PS-EJE-10"
         elif exit_code == 137:
-            status, error_code = "runtime_error", "RUN_MEMORY"
+            status, error_code = "runtime_error", "PS-EJE-13"
         elif exit_code != 0:
-            status, error_code = "runtime_error", "RUN_RUNTIME_ERROR"
+            status, error_code = "runtime_error", "PS-EJE-11"
         return RunResult(
             session.run_id,
             session.target,
@@ -451,7 +451,7 @@ class OciRunner:
             except OSError as error:
                 with self._active_lock:
                     self._active.pop(run_id, None)
-                raise RunnerUnavailable(f"No se pudo iniciar Docker: {error}") from error
+                raise PseudoRunnerUnavailable(f"No se pudo iniciar Docker: {error}") from error
             with self._active_lock:
                 cancelled_before_launch = run_id in self._cancelled
             if cancelled_before_launch:
@@ -462,7 +462,7 @@ class OciRunner:
                 was_cancelled = run_id in self._cancelled
                 self._cancelled.discard(run_id)
             if was_cancelled:
-                outcome = ("cancelled", "RUN_CANCELLED")
+                outcome = ("cancelled", "PS-EJE-14")
         duration = (time.monotonic() - started) * 1000
         error_code = None
         status = "completed"
@@ -470,16 +470,16 @@ class OciRunner:
             status, error_code = outcome
         elif process.returncode == 70:
             status = "runtime_error"
-            error_code = self._runtime_error_code(stderr) or "RUN_RUNTIME_ERROR"
+            error_code = self._runtime_error_code(stderr) or "PS-EJE-11"
         elif process.returncode == 71:
             status = "runtime_error"
-            error_code = "RUN_INTERNAL"
+            error_code = "PS-EJE-10"
         elif process.returncode == 137:
             status = "runtime_error"
-            error_code = "RUN_MEMORY"
+            error_code = "PS-EJE-13"
         elif process.returncode not in (0, None):
             status = "runtime_error"
-            error_code = "RUN_RUNTIME_ERROR"
+            error_code = "PS-EJE-11"
         version = self._manifest["images"][target]["version"]
         return RunResult(
             run_id,
@@ -546,7 +546,7 @@ class OciRunner:
             process.stdin.close()
         while selector.get_map() or process.poll() is None:
             if time.monotonic() - started > self.timeout_seconds:
-                outcome = ("timed_out", "RUN_TIMEOUT")
+                outcome = ("timed_out", "PS-EJE-12")
                 self._kill(container_name)
                 break
             for key, _ in selector.select(0.05):
@@ -573,7 +573,7 @@ class OciRunner:
                     remaining = self.output_limit - len(stdout) - len(stderr)
                     if len(chunk) > remaining:
                         destination.extend(chunk[: max(0, remaining)])
-                        outcome = ("output_limited", "RUN_OUTPUT_LIMIT")
+                        outcome = ("output_limited", "PS-EJE-15")
                         self._kill(container_name)
                         break
                     destination.extend(chunk)

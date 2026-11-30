@@ -32,7 +32,7 @@ from backend.compiler.model import (
 from backend.compiler.semantic import Symbol
 
 
-class GenerationError(ValueError):
+class PseudoGenerationError(ValueError):
     pass
 
 
@@ -66,12 +66,12 @@ import sys as __ps_sys
 
 __ps_UNSET = object()
 
-class __ps_Fault(Exception):
+class __ps_PseudoError(Exception):
     def __init__(self, code, line, column, message):
         self.code, self.line, self.column, self.message = code, line, column, message
 
 def __ps_fail(code, line, column, message):
-    raise __ps_Fault(code, line, column, message)
+    raise __ps_PseudoError(code, line, column, message)
 
 def __ps_raw(line, column, kind):
     if __ps_os.environ.get("PSEUDO_INTERACTIVE") == "1":
@@ -79,16 +79,16 @@ def __ps_raw(line, column, kind):
         __ps_sys.stderr.flush()
     value = __ps_sys.stdin.readline()
     if value == "":
-        __ps_fail("RUN_INPUT_MISSING", line, column, "No hay más datos de entrada.")
+        __ps_fail("PS-EJE-01", line, column, "No hay más datos de entrada.")
     return value.rstrip("\r\n")
 
 def __ps_read_number(line, column):
     value = __ps_raw(line, column, "NUMBER").strip()
     if not __ps_re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)", value):
-        __ps_fail("RUN_INPUT_INVALID", line, column, "Se esperaba un número decimal finito.")
+        __ps_fail("PS-EJE-02", line, column, "Se esperaba un número decimal finito.")
     number = float(value)
     if not __ps_math.isfinite(number):
-        __ps_fail("RUN_INPUT_INVALID", line, column, "Se esperaba un número decimal finito.")
+        __ps_fail("PS-EJE-02", line, column, "Se esperaba un número decimal finito.")
     return number
 
 def __ps_read_text(line, column):
@@ -113,30 +113,30 @@ def __ps_write(*values):
 
 def __ps_check_number(value, line, column):
     if not __ps_math.isfinite(value):
-        __ps_fail("RUN_NONFINITE", line, column, "La operación produjo un número no finito.")
+        __ps_fail("PS-EJE-03", line, column, "La operación produjo un número no finito.")
     return value
 
 def __ps_safe_int(value, line, column, label):
     if not isinstance(value, (int, float)) or not __ps_math.isfinite(value) or not float(value).is_integer() or abs(value) > 9007199254740991:
-        __ps_fail("RUN_INVALID_INTEGER", line, column, label + " debe ser un entero seguro.")
+        __ps_fail("PS-EJE-04", line, column, label + " debe ser un entero seguro.")
     return int(value)
 
 def __ps_new_array(size, line, column):
     size = __ps_safe_int(size, line, column, "Dimension")
     if size <= 0:
-        __ps_fail("RUN_INVALID_DIMENSION", line, column, "Dimension requiere un tamaño positivo.")
+        __ps_fail("PS-EJE-05", line, column, "Dimension requiere un tamaño positivo.")
     return [__ps_UNSET] * size
 
 def __ps_index(array, index, line, column):
     index = __ps_safe_int(index, line, column, "El índice")
     if index < 1 or index > len(array):
-        __ps_fail("RUN_BOUNDS", line, column, "Índice fuera del rango 1.." + str(len(array)) + ".")
+        __ps_fail("PS-EJE-06", line, column, "Índice fuera del rango 1.." + str(len(array)) + ".")
     return index - 1
 
 def __ps_get(array, index, line, column):
     slot = __ps_index(array, index, line, column)
     if array[slot] is __ps_UNSET:
-        __ps_fail("RUN_UNINITIALIZED", line, column, "La posición del arreglo no se ha inicializado.")
+        __ps_fail("PS-EJE-07", line, column, "La posición del arreglo no se ha inicializado.")
     return array[slot]
 
 def __ps_set(array, index, value, line, column):
@@ -144,18 +144,18 @@ def __ps_set(array, index, value, line, column):
 
 def __ps_div(left, right, line, column):
     if right == 0:
-        __ps_fail("RUN_DIV_ZERO", line, column, "División entre cero.")
+        __ps_fail("PS-EJE-08", line, column, "División entre cero.")
     value = left / right
     if not __ps_math.isfinite(value):
-        __ps_fail("RUN_NONFINITE", line, column, "La operación produjo un número no finito.")
+        __ps_fail("PS-EJE-03", line, column, "La operación produjo un número no finito.")
     return value
 
 def __ps_mod(left, right, line, column):
     if right == 0:
-        __ps_fail("RUN_DIV_ZERO", line, column, "Módulo entre cero.")
+        __ps_fail("PS-EJE-08", line, column, "Módulo entre cero.")
     value = left - int(left / right) * right
     if not __ps_math.isfinite(value):
-        __ps_fail("RUN_NONFINITE", line, column, "La operación produjo un número no finito.")
+        __ps_fail("PS-EJE-03", line, column, "La operación produjo un número no finito.")
     return value
 
 def __ps_runtime_error(error):
@@ -168,10 +168,10 @@ def __ps_runtime_error(error):
 JS_HELPERS = r"""const __ps_fs = require("node:fs");
 const __ps_process = require("node:process");
 const __ps_UNSET = Symbol("uninitialized");
-class __ps_Fault extends Error {
+class __ps_PseudoError extends Error {
   constructor(code, line, column, message) { super(message); this.code = code; this.line = line; this.column = column; }
 }
-function __ps_fail(code, line, column, message) { throw new __ps_Fault(code, line, column, message); }
+function __ps_fail(code, line, column, message) { throw new __ps_PseudoError(code, line, column, message); }
 function __ps_raw(line, column, kind) {
   if (__ps_process.env.PSEUDO_INTERACTIVE === "1") {
     __ps_process.stderr.write("\x1ePS_INPUT:" + kind + "\n");
@@ -181,7 +181,7 @@ function __ps_raw(line, column, kind) {
   while (true) {
     const count = __ps_fs.readSync(0, byte, 0, 1, null);
     if (count === 0) {
-      if (bytes.length === 0) __ps_fail("RUN_INPUT_MISSING", line, column, "No hay más datos de entrada.");
+      if (bytes.length === 0) __ps_fail("PS-EJE-01", line, column, "No hay más datos de entrada.");
       break;
     }
     if (byte[0] === 10) break;
@@ -191,9 +191,9 @@ function __ps_raw(line, column, kind) {
 }
 function __ps_read_number(line, column) {
   const value = __ps_raw(line, column, "NUMBER").trim();
-  if (!/^[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(value)) __ps_fail("RUN_INPUT_INVALID", line, column, "Se esperaba un número decimal finito.");
+  if (!/^[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(value)) __ps_fail("PS-EJE-02", line, column, "Se esperaba un número decimal finito.");
   const number = Number(value);
-  if (!Number.isFinite(number)) __ps_fail("RUN_INPUT_INVALID", line, column, "Se esperaba un número decimal finito.");
+  if (!Number.isFinite(number)) __ps_fail("PS-EJE-02", line, column, "Se esperaba un número decimal finito.");
   return number;
 }
 function __ps_read_text(line, column) { return __ps_raw(line, column, "TEXT"); }
@@ -215,39 +215,39 @@ function __ps_format(value) {
 }
 function __ps_write(...values) { __ps_process.stdout.write(values.map(__ps_format).join("") + "\n"); }
 function __ps_check_number(value, line, column) {
-  if (!Number.isFinite(value)) __ps_fail("RUN_NONFINITE", line, column, "La operación produjo un número no finito.");
+  if (!Number.isFinite(value)) __ps_fail("PS-EJE-03", line, column, "La operación produjo un número no finito.");
   return value;
 }
 function __ps_safe_int(value, line, column, label) {
-  if (!Number.isSafeInteger(value)) __ps_fail("RUN_INVALID_INTEGER", line, column, label + " debe ser un entero seguro.");
+  if (!Number.isSafeInteger(value)) __ps_fail("PS-EJE-04", line, column, label + " debe ser un entero seguro.");
   return value;
 }
 function __ps_new_array(size, line, column) {
   size = __ps_safe_int(size, line, column, "Dimension");
-  if (size <= 0) __ps_fail("RUN_INVALID_DIMENSION", line, column, "Dimension requiere un tamaño positivo.");
+  if (size <= 0) __ps_fail("PS-EJE-05", line, column, "Dimension requiere un tamaño positivo.");
   return Array(size).fill(__ps_UNSET);
 }
 function __ps_index(array, index, line, column) {
   index = __ps_safe_int(index, line, column, "El índice");
-  if (index < 1 || index > array.length) __ps_fail("RUN_BOUNDS", line, column, "Índice fuera del rango 1.." + array.length + ".");
+  if (index < 1 || index > array.length) __ps_fail("PS-EJE-06", line, column, "Índice fuera del rango 1.." + array.length + ".");
   return index - 1;
 }
 function __ps_get(array, index, line, column) {
   const slot = __ps_index(array, index, line, column);
-  if (array[slot] === __ps_UNSET) __ps_fail("RUN_UNINITIALIZED", line, column, "La posición del arreglo no se ha inicializado.");
+  if (array[slot] === __ps_UNSET) __ps_fail("PS-EJE-07", line, column, "La posición del arreglo no se ha inicializado.");
   return array[slot];
 }
 function __ps_set(array, index, value, line, column) { array[__ps_index(array, index, line, column)] = value; }
 function __ps_div(left, right, line, column) {
-  if (right === 0) __ps_fail("RUN_DIV_ZERO", line, column, "División entre cero.");
+  if (right === 0) __ps_fail("PS-EJE-08", line, column, "División entre cero.");
   const value = left / right;
-  if (!Number.isFinite(value)) __ps_fail("RUN_NONFINITE", line, column, "La operación produjo un número no finito.");
+  if (!Number.isFinite(value)) __ps_fail("PS-EJE-03", line, column, "La operación produjo un número no finito.");
   return value;
 }
 function __ps_mod(left, right, line, column) {
-  if (right === 0) __ps_fail("RUN_DIV_ZERO", line, column, "Módulo entre cero.");
+  if (right === 0) __ps_fail("PS-EJE-08", line, column, "Módulo entre cero.");
   const value = left - Math.trunc(left / right) * right;
-  if (!Number.isFinite(value)) __ps_fail("RUN_NONFINITE", line, column, "La operación produjo un número no finito.");
+  if (!Number.isFinite(value)) __ps_fail("PS-EJE-03", line, column, "La operación produjo un número no finito.");
   return value;
 }
 function __ps_runtime_error(error) {
@@ -392,9 +392,9 @@ class Emitter:
 
 def generate(program: Program, symbols: list[Symbol], target: str, *, validated: bool) -> GeneratedArtifact:
     if not validated:
-        raise GenerationError("Solo se genera desde un AST semánticamente validado.")
+        raise PseudoGenerationError("Solo se genera desde un AST semánticamente validado.")
     if target not in {"python", "javascript"}:
-        raise GenerationError(f"Destino desconocido: {target}")
+        raise PseudoGenerationError(f"Destino desconocido: {target}")
     emitter = Emitter(target, symbols, [stmt for stmt in program.body if isinstance(stmt, Function)])
     (PythonEmitter if target == "python" else JavaScriptEmitter)(emitter).program(program)
     source = "\n".join(emitter.lines).rstrip() + "\n"
@@ -475,12 +475,12 @@ class BaseEmitter:
             return f"{e.function(node.function)}({args})"
         if isinstance(node, Index):
             return f"__ps_get({self.expression(node.array)}, {self.expression(node.index)}, {node.span.start_line}, {node.span.start_column})"
-        raise GenerationError(f"Expresión no soportada: {type(node).__name__}")
+        raise PseudoGenerationError(f"Expresión no soportada: {type(node).__name__}")
 
     def target_name(self, target: Name | Index) -> str:
         if isinstance(target, Name):
             return self.e.variable(target.normalized)
-        raise GenerationError("El destino indexado debe generarse como asignación auxiliar.")
+        raise PseudoGenerationError("El destino indexado debe generarse como asignación auxiliar.")
 
 
 class PythonEmitter(BaseEmitter):
@@ -495,12 +495,12 @@ class PythonEmitter(BaseEmitter):
             if not isinstance(statement, Function):
                 self.statement(statement, 1)
         self.e.end_program_capture()
-        self.e.emit("except __ps_Fault as __ps_error:")
+        self.e.emit("except __ps_PseudoError as __ps_error:")
         self.e.emit("__ps_runtime_error(__ps_error)", 1)
         self.e.emit("__ps_sys.exit(70)", 1)
         self.e.emit("except Exception as __ps_error:")
         self.e.emit(
-            "__ps_runtime_error(__ps_Fault('RUN_INTERNAL', 0, 0, str(__ps_error)))",
+            "__ps_runtime_error(__ps_PseudoError('PS-EJE-10', 0, 0, str(__ps_error)))",
             1,
         )
         self.e.emit("__ps_sys.exit(71)", 1)
@@ -574,7 +574,7 @@ class PythonEmitter(BaseEmitter):
             else:
                 e.emit(f"{step} = 1 if {start} <= {end} else -1", indent)
             e.emit(f"if {step} == 0:", indent)
-            e.emit(f"__ps_fail('RUN_INVALID_STEP', {line}, {col}, 'Paso no puede ser cero.')", indent + 1)
+            e.emit(f"__ps_fail('PS-EJE-09', {line}, {col}, 'Paso no puede ser cero.')", indent + 1)
             variable = e.variable(node.normalized_variable)
             e.emit(f"{variable} = {start}", indent)
             e.emit(f"while ({variable} <= {end} if {step} > 0 else {variable} >= {end}):", indent)
@@ -623,11 +623,11 @@ class JavaScriptEmitter(BaseEmitter):
                 self.statement(statement, 1)
         self.e.end_program_capture()
         self.e.emit("} catch (__ps_error) {")
-        self.e.emit("if (__ps_error instanceof __ps_Fault) {", 1)
+        self.e.emit("if (__ps_error instanceof __ps_PseudoError) {", 1)
         self.e.emit("__ps_runtime_error(__ps_error);", 2)
         self.e.emit("__ps_process.exitCode = 70;", 2)
         self.e.emit("} else {", 1)
-        self.e.emit("__ps_runtime_error(new __ps_Fault('RUN_INTERNAL', 0, 0, String(__ps_error)));", 2)
+        self.e.emit("__ps_runtime_error(new __ps_PseudoError('PS-EJE-10', 0, 0, String(__ps_error)));", 2)
         self.e.emit("__ps_process.exitCode = 71;", 2)
         self.e.emit("}", 1)
         self.e.emit("}")
@@ -709,9 +709,7 @@ class JavaScriptEmitter(BaseEmitter):
                 e.emit(f"const {step} = __ps_safe_int({self.expression(node.step)}, {line}, {col}, 'Paso');", indent)
             else:
                 e.emit(f"const {step} = {start} <= {end} ? 1 : -1;", indent)
-            e.emit(
-                f"if ({step} === 0) __ps_fail('RUN_INVALID_STEP', {line}, {col}, 'Paso no puede ser cero.');", indent
-            )
+            e.emit(f"if ({step} === 0) __ps_fail('PS-EJE-09', {line}, {col}, 'Paso no puede ser cero.');", indent)
             variable = e.variable(node.normalized_variable)
             e.emit(f"{variable} = {start};", indent)
             e.emit(f"while ({step} > 0 ? {variable} <= {end} : {variable} >= {end}) {{", indent)

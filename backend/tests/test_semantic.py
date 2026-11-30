@@ -25,29 +25,29 @@ class SemanticTests(unittest.TestCase):
 
     def test_unknown_name_and_read_before_initialization_are_diagnosed(self) -> None:
         _, unknown = semantic("Inicio\nEscribir total\nFin\n")
-        self.assertIn("SEM_UNDEFINED_IDENTIFIER", [item.code for item in unknown.diagnostics])
+        self.assertIn("PS-SEM-01", [item.code for item in unknown.diagnostics])
         self.assertIn("Declare o asigne", unknown.diagnostics[0].hint)
         _, branch = semantic("Inicio\nSi Verdadero Entonces\nx = 1\nFinSi\nEscribir x\nFin\n")
-        self.assertIn("SEM_UNINITIALIZED", [item.code for item in branch.diagnostics])
-        uninitialized = next(item for item in branch.diagnostics if item.code == "SEM_UNINITIALIZED")
+        self.assertIn("PS-SEM-02", [item.code for item in branch.diagnostics])
+        uninitialized = next(item for item in branch.diagnostics if item.code == "PS-SEM-02")
         self.assertIn("antes de leerla", uninitialized.hint)
 
     def test_both_conditional_paths_initialize_symbol(self) -> None:
         _, result = semantic("Inicio\nSi Verdadero Entonces\nx = 1\nSino\nx = 2\nFinSi\nEscribir x\nFin\n")
-        self.assertNotIn("SEM_UNINITIALIZED", [item.code for item in result.diagnostics])
+        self.assertNotIn("PS-SEM-02", [item.code for item in result.diagnostics])
 
     def test_type_mismatch_constant_step_zero_and_function_arity(self) -> None:
         source = 'Inicio\nx = 1\nx = "texto"\nPara i = 1 Hasta 4 Paso 0 Hacer\nFinPara\nFuncion f(a)\nRetornar a\nFinFuncion\nresultado = f()\nFin\n'
         _, result = semantic(source)
         codes = [item.code for item in result.diagnostics]
-        self.assertIn("SEM_TYPE_MISMATCH", codes)
-        self.assertIn("SEM_INVALID_STEP", codes)
-        self.assertIn("SEM_WRONG_ARITY", codes)
+        self.assertIn("PS-SEM-03", codes)
+        self.assertIn("PS-SEM-11", codes)
+        self.assertIn("PS-SEM-05", codes)
 
     def test_duplicate_function_names_are_rejected_with_semantic_diagnostic(self) -> None:
         source = "Inicio\nFuncion Repetida()\nRetornar 1\nFinFuncion\nFuncion Repetida()\nRetornar 2\nFinFuncion\nFin\n"
         _, result = semantic(source)
-        self.assertIn("SEM_DUPLICATE_FUNCTION", [item.code for item in result.diagnostics])
+        self.assertIn("PS-SEM-06", [item.code for item in result.diagnostics])
 
     def test_scopes_and_symbols_track_references(self) -> None:
         source = "Inicio\nFuncion Doble(n)\nresultado = n * 2\nRetornar resultado\nFinFuncion\nx = Doble(3)\nEscribir x\nFin\n"
@@ -63,7 +63,7 @@ class SemanticTests(unittest.TestCase):
     def test_function_global_dependency_is_checked_at_call_site(self) -> None:
         source = "Inicio\nFuncion Get()\nRetornar total\nFinFuncion\nx = Get()\ntotal = 1\nFin\n"
         _, result = semantic(source)
-        self.assertIn("SEM_UNINITIALIZED", [item.code for item in result.diagnostics])
+        self.assertIn("PS-SEM-02", [item.code for item in result.diagnostics])
 
     def test_array_parameter_type_is_inferred_and_scalar_arguments_are_rejected(self) -> None:
         valid = "Inicio\nFuncion Primero(valores)\nRetornar valores[1]\nFinFuncion\nDimension datos[1]\ndatos[1] = 8\nx = Primero(datos)\nFin\n"
@@ -76,14 +76,14 @@ class SemanticTests(unittest.TestCase):
 
         invalid = valid.replace("x = Primero(datos)", "x = Primero(8)")
         _, invalid_result = semantic(invalid)
-        self.assertIn("SEM_TYPE_MISMATCH", [item.code for item in invalid_result.diagnostics])
+        self.assertIn("PS-SEM-03", [item.code for item in invalid_result.diagnostics])
 
     def test_array_dimensions_must_be_positive_integers(self) -> None:
         for dimension in ("0", "-1", "1.5"):
             with self.subTest(dimension=dimension):
                 source = f"Inicio\nDimension datos[{dimension}]\nFin\n"
                 _, result = semantic(source)
-                self.assertTrue(any(item.code == "SEM_INVALID_DIMENSION" for item in result.diagnostics))
+                self.assertTrue(any(item.code == "PS-SEM-10" for item in result.diagnostics))
                 compiled = compile_source(source)
                 self.assertFalse(compiled.translatable)
                 self.assertEqual(compiled.artifacts, {})

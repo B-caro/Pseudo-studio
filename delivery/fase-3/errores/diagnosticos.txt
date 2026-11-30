@@ -4,12 +4,12 @@ Versión del compilador: 0.1.0
 Estado: con errores
 Diagnósticos: 2
 
-1. [ERROR] LEX_INVALID_CHAR · lexical
+1. [ERROR] PS-LEX-01 · lexical
    Ubicación: línea 2, columna 10
    Carácter no permitido: '@'
    Sugerencia: Elimine el carácter o sustitúyalo por un símbolo de la gramática.
 
-2. [ERROR] SYN_EXPECTED_EXPRESSION · syntax
+2. [ERROR] PS-SIN-03 · syntax
    Ubicación: línea 2, columna 11
    Se esperaba una expresión.
    Sugerencia: Agregue un número, cadena, booleano, variable, llamada o expresión entre paréntesis.

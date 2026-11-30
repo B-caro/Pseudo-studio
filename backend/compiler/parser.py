@@ -35,7 +35,7 @@ class ParseResult:
     diagnostics: list[Diagnostic]
 
 
-class ParseFailure(Exception):
+class PseudoParseFailure(Exception):
     pass
 
 
@@ -78,7 +78,7 @@ class Parser:
             program = Program(
                 node_id=self._id("Program", start.span, end_span), span=self._join(start.span, end_span), body=body
             )
-        except ParseFailure:
+        except PseudoParseFailure:
             self._synchronize()
         return ParseResult(program, self.diagnostics)
 
@@ -94,7 +94,7 @@ class Parser:
             previous = self.index
             try:
                 statements.append(self._statement())
-            except ParseFailure:
+            except PseudoParseFailure:
                 self._synchronize()
             self._skip_newlines()
             if self.index == previous:
@@ -121,7 +121,7 @@ class Parser:
         if self._check_kind("IDENT"):
             return self._assignment_or_call()
         token = self._current()
-        self._fail("SYN_UNEXPECTED_TOKEN", f"No se esperaba {token.lexeme or 'fin de archivo'}.", token.span)
+        self._fail("PS-SIN-01", f"No se esperaba {token.lexeme or 'fin de archivo'}.", token.span)
 
     def _read(self) -> Read:
         keyword = self._advance()
@@ -154,7 +154,7 @@ class Parser:
         if self._match_keyword("sino"):
             self._line_end("Sino debe terminar al final de línea.")
             else_body = self._parse_block({"finsi"})
-        self._expect_keyword("finsi", "Falta FinSi para cerrar Si.")
+        self._expect_block_end("finsi", "Falta FinSi para cerrar Si.")
         end_line = self._line_end("FinSi debe terminar al final de línea.")
         return If(
             node_id=self._id("If", start.span, end_line.span),
@@ -175,7 +175,7 @@ class Parser:
         self._expect_keyword("hacer", "Falta Hacer en el encabezado Para.")
         self._line_end("Hacer debe terminar al final de línea.")
         body = self._parse_block({"finpara"})
-        self._expect_keyword("finpara", "Falta FinPara para cerrar Para.")
+        self._expect_block_end("finpara", "Falta FinPara para cerrar Para.")
         end_line = self._line_end("FinPara debe terminar al final de línea.")
         name = str(variable.value)
         return For(
@@ -195,7 +195,7 @@ class Parser:
         self._expect_keyword("hacer", "Falta Hacer en el encabezado Mientras.")
         self._line_end("Hacer debe terminar al final de línea.")
         body = self._parse_block({"finmientras"})
-        self._expect_keyword("finmientras", "Falta FinMientras para cerrar Mientras.")
+        self._expect_block_end("finmientras", "Falta FinMientras para cerrar Mientras.")
         end = self._line_end("FinMientras debe terminar al final de línea.")
         return While(
             node_id=self._id("While", start.span, end.span),
@@ -245,7 +245,7 @@ class Parser:
         self._expect_lexeme(")", "Falta ')' en la declaración de función.")
         self._line_end("El encabezado Funcion debe terminar al final de línea.")
         body = self._parse_block({"finfuncion"})
-        self._expect_keyword("finfuncion", "Falta FinFuncion para cerrar Funcion.")
+        self._expect_block_end("finfuncion", "Falta FinFuncion para cerrar Funcion.")
         end = self._line_end("FinFuncion debe terminar al final de línea.")
         return Function(
             node_id=self._id("Function", start.span, end.span),
@@ -279,7 +279,7 @@ class Parser:
                 span=self._join(start.span, end.span),
                 expression=expression,
             )
-        self._fail("SYN_EXPECTED_ASSIGNMENT", "Se esperaba '=' o una llamada a función.", self._current().span)
+        self._fail("PS-SIN-02", "Se esperaba '=' o una llamada a función.", self._current().span)
 
     def _target(self) -> Name | Index:
         token = self._expect_kind("IDENT", "Se esperaba un identificador.")
@@ -379,7 +379,7 @@ class Parser:
                     index=index,
                 )
             return name
-        self._fail("SYN_EXPECTED_EXPRESSION", "Se esperaba una expresión.", token.span)
+        self._fail("PS-SIN-03", "Se esperaba una expresión.", token.span)
 
     def _call(self, function: str, start_span: Span) -> Call:
         self._expect_lexeme("(", "Falta '(' en la llamada.")
@@ -401,7 +401,7 @@ class Parser:
             return self._previous()
         if self._check_kind("EOF") and self._is_keyword("fin"):
             return self._current()
-        self._fail("SYN_EXPECTED_NEWLINE", message, self._current().span)
+        self._fail("PS-SIN-04", message, self._current().span)
 
     def _operator_value(self, token: Token) -> str | None:
         if token.kind == "OP":
@@ -425,7 +425,7 @@ class Parser:
 
     def _fail(self, code: str, message: str, span: Span) -> None:
         self.diagnostics.append(Diagnostic(code, "syntax", "error", message, span, self._syntax_hint(code, message)))
-        raise ParseFailure
+        raise PseudoParseFailure
 
     @staticmethod
     def _syntax_hint(code: str, message: str) -> str:
@@ -448,26 +448,33 @@ class Parser:
             return "Agregue un número, cadena, booleano, variable, llamada o expresión entre paréntesis."
         if "línea nueva" in message or "al final de línea" in message:
             return "Coloque la siguiente sentencia en una línea nueva."
-        if code == "SYN_EXPECTED_ASSIGNMENT":
+        if code == "PS-SIN-05":
+            return "Agregue el cierre del bloque (FinSi, FinPara, FinMientras o FinFuncion) antes de Fin o del final del archivo."
+        if code == "PS-SIN-02":
             return "Use la forma nombre = expresión o escriba una llamada válida a función."
-        if code == "SYN_EXPECTED_NEWLINE":
+        if code == "PS-SIN-04":
             return "Termine la sentencia y coloque cada instrucción en una línea separada."
         return "Revise el elemento señalado y complete o cierre la construcción que está escribiendo."
 
     def _expect_keyword(self, keyword: str, message: str) -> Token:
         if self._is_keyword(keyword):
             return self._advance()
-        self._fail("SYN_UNEXPECTED_TOKEN", message, self._current().span)
+        self._fail("PS-SIN-01", message, self._current().span)
+
+    def _expect_block_end(self, keyword: str, message: str) -> Token:
+        if self._is_keyword(keyword):
+            return self._advance()
+        self._fail("PS-SIN-05", message, self._current().span)
 
     def _expect_kind(self, kind: str, message: str) -> Token:
         if self._check_kind(kind):
             return self._advance()
-        self._fail("SYN_UNEXPECTED_TOKEN", message, self._current().span)
+        self._fail("PS-SIN-01", message, self._current().span)
 
     def _expect_lexeme(self, lexeme: str, message: str) -> Token:
         if self._check_lexeme(lexeme):
             return self._advance()
-        self._fail("SYN_UNEXPECTED_TOKEN", message, self._current().span)
+        self._fail("PS-SIN-01", message, self._current().span)
 
     def _line_end_or_eof(self) -> bool:
         return self._check_kind("NEWLINE") or self._check_kind("EOF")

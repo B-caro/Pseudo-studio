@@ -14,18 +14,18 @@
 
 | Familia | Reconocimiento / nodo | Ejemplo válido | Caso inválido y resultado | Pruebas de referencia |
 |---|---|---|---|---|
-| Programa | `Inicio … Fin` → `Program` | `Inicio\nEscribir 1\nFin` | Falta `Fin` → `SYN_UNEXPECTED_TOKEN`, sin artefactos | `test_parser.py`; `test_compiler_service.py` |
-| Identificadores y comentarios | `IDENT`, comentario sin token | `área = 1 // nota` | Carácter fuera del léxico → `LEX_INVALID_CHAR` con ubicación y sugerencia | `test_lexer.py` |
-| Números | `NUMBER` | `12`, `3.25`, `.5` | Literal no finito o no reconocido → `LEX_INVALID_NUMBER` / `LEX_INVALID_CHAR` | `test_lexer.py`; `test_codegen.py` |
-| Cadenas y booleanos | `STRING`, `BOOL` → `Literal` | `Escribir "Hola", Verdadero` | Escape inválido o cierre ausente → `LEX_INVALID_ESCAPE` / `LEX_UNTERMINATED_STRING` | `test_lexer.py` |
-| Lectura / escritura | `Leer`, `LeerTexto`, `Escribir` → `Read`, `Write` | `LeerTexto nombre` y `Escribir "Hola ", nombre` | Asignar número y texto al mismo nombre → `SEM_TYPE_MISMATCH` | `test_semantic.py`; `test_runner_integration.py` |
-| Asignación y llamadas | `IDENT = expresión` / `Call` → `Assign`, `ExprStatement` | `doble = Duplicar(4)` | Nombre no definido → `SEM_UNDEFINED_IDENTIFIER`; aridad distinta → `SEM_WRONG_ARITY` | `test_semantic.py` |
-| Expresiones | Pratt parser; precedencia `No`, `* / Modulo`, `+ -`, comparación, `Y`, `O` → `Unary`, `Binary` | `1 + 2 * 3` agrupa `1 + (2 * 3)` | Operando faltante → `SYN_EXPECTED_EXPRESSION`; divisor constante 0 → `SEM_DIV_ZERO` | `test_parser.py`; `test_language_conformance.py` |
-| Condicional | `Si … Entonces … [Sino …] FinSi` → `If` | Condicional anidado con ramas completas | Falta `FinSi` → error sintáctico con sugerencia de cierre | `test_parser.py`; fixtures B/E |
-| Ciclos | `Mientras` / `Para … Hasta … [Paso …]` → `While`, `For` | Límite inclusivo y paso descendente | Paso constante cero → `SEM_INVALID_STEP`; condición no booleana → `SEM_TYPE_MISMATCH` | `test_semantic.py`; integración OCI |
-| Arreglos 1D | `Dimension a[n]`, `a[i]` → `Dimension`, `Index` | Dimensión positiva y asignaciones a índices `1..n` | Dimensión inválida → `SEM_INVALID_DIMENSION`; índice dinámico fuera de rango → `RUN_BOUNDS` | `test_semantic.py`; integración OCI |
-| Funciones | `Funcion f(p) … Retornar … FinFuncion` → `Function`, `Return` | Función adelantada o recursiva con retorno | Nombre duplicado, retorno fuera de función o aridad incorrecta → `SEM_DUPLICATE_FUNCTION`, `SEM_RETURN_OUTSIDE_FUNCTION`, `SEM_WRONG_ARITY` | `test_semantic.py`; fixtures E |
-| Parámetro arreglo | Tipo inferido por indexación y llamadas | `Primero(datos)` donde `datos` es un arreglo | Pasar un escalar a un parámetro usado como arreglo → `SEM_TYPE_MISMATCH` | `test_semantic.py`; codegen e integración OCI |
+| Programa | `Inicio … Fin` → `Program` | `Inicio\nEscribir 1\nFin` | Falta `Fin` → `PS-SIN-01`, sin artefactos | `test_parser.py`; `test_compiler_service.py` |
+| Identificadores y comentarios | `IDENT`, comentario sin token | `área = 1 // nota` | Carácter fuera del léxico → `PS-LEX-01` con ubicación y sugerencia | `test_lexer.py` |
+| Números | `NUMBER` | `12`, `3.25`, `.5` | Literal no finito o no reconocido → `PS-LEX-02` / `PS-LEX-01` | `test_lexer.py`; `test_codegen.py` |
+| Cadenas y booleanos | `STRING`, `BOOL` → `Literal` | `Escribir "Hola", Verdadero` | Escape inválido o cierre ausente → `PS-LEX-03` / `PS-LEX-04` | `test_lexer.py` |
+| Lectura / escritura | `Leer`, `LeerTexto`, `Escribir` → `Read`, `Write` | `LeerTexto nombre` y `Escribir "Hola ", nombre` | Asignar número y texto al mismo nombre → `PS-SEM-03` | `test_semantic.py`; `test_runner_integration.py` |
+| Asignación y llamadas | `IDENT = expresión` / `Call` → `Assign`, `ExprStatement` | `doble = Duplicar(4)` | Nombre no definido → `PS-SEM-01`; aridad distinta → `PS-SEM-05` | `test_semantic.py` |
+| Expresiones | Pratt parser; precedencia `No`, `* / Modulo`, `+ -`, comparación, `Y`, `O` → `Unary`, `Binary` | `1 + 2 * 3` agrupa `1 + (2 * 3)` | Operando faltante → `PS-SIN-03`; divisor constante 0 → `PS-SEM-12` | `test_parser.py`; `test_language_conformance.py` |
+| Condicional | `Si … Entonces … [Sino …] FinSi` → `If` | Condicional anidado con ramas completas | Falta `FinSi` → `PS-SIN-05` con sugerencia de cierre | `test_parser.py`; fixtures B/E |
+| Ciclos | `Mientras` / `Para … Hasta … [Paso …]` → `While`, `For` | Límite inclusivo y paso descendente | Paso constante cero → `PS-SEM-11`; condición no booleana → `PS-SEM-03` | `test_semantic.py`; integración OCI |
+| Arreglos 1D | `Dimension a[n]`, `a[i]` → `Dimension`, `Index` | Dimensión positiva y asignaciones a índices `1..n` | Dimensión inválida → `PS-SEM-10`; índice dinámico fuera de rango → `PS-EJE-06` | `test_semantic.py`; integración OCI |
+| Funciones | `Funcion f(p) … Retornar … FinFuncion` → `Function`, `Return` | Función adelantada o recursiva con retorno | Nombre duplicado, retorno fuera de función o aridad incorrecta → `PS-SEM-06`, `PS-SEM-07`, `PS-SEM-05` | `test_semantic.py`; fixtures E |
+| Parámetro arreglo | Tipo inferido por indexación y llamadas | `Primero(datos)` donde `datos` es un arreglo | Pasar un escalar a un parámetro usado como arreglo → `PS-SEM-03` | `test_semantic.py`; codegen e integración OCI |
 
 ## Recuperación y límites de generación
 

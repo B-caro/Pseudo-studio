@@ -45,7 +45,7 @@ def test_diagnostics_txt_includes_hash_location_message_and_hint_for_invalid_sou
         assert exported.json()["filename"].endswith(".txt")
         assert "SHA-256 de la fuente:" in text
         assert "Estado: con errores" in text
-        assert "LEX_INVALID_CHAR" in text
+        assert "PS-LEX-01" in text
         assert "Ubicación: línea 2, columna 10" in text
         assert "Sugerencia:" in text
 

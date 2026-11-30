@@ -8,7 +8,7 @@ from backend.compiler.lexer import lex
 from backend.compiler.parser import parse
 from backend.compiler.semantic import analyze
 from backend.compiler.service import compile_source
-from backend.generators.codegen import GenerationError, generate
+from backend.generators.codegen import PseudoGenerationError, generate
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -43,7 +43,7 @@ class CodeGenerationTests(unittest.TestCase):
         parsed = parse(lex("Inicio\nEscribir missing\nFin\n").tokens)
         semantic = analyze(parsed.program)
         self.assertTrue(semantic.diagnostics)
-        with self.assertRaises(GenerationError):
+        with self.assertRaises(PseudoGenerationError):
             generate(parsed.program, semantic.symbols, "python", validated=False)
 
     def test_numeric_literals_keep_ieee_754_numbers_in_python_output(self) -> None:

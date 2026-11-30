@@ -65,7 +65,7 @@ Este registro documenta decisiones iniciales de implementación. Una decisión n
 - **Estado:** implementada y cubierta por regresión.
 - **Decisión:** si una concatenación `+` combina texto con un identificador cuyo tipo aún es desconocido, el análisis semántico infiere que el identificador debe ser texto. Una llamada posterior con argumento numérico se rechaza antes de generar código.
 - **Motivo:** las firmas se predeclaran para permitir llamadas adelantadas y recursión; los cuerpos se analizan antes de que algunos tipos de argumentos estén disponibles. La restricción evita falsos errores con funciones textuales y mantiene la comprobación de incompatibilidad.
-- **Evidencia:** `backend/compiler/semantic.py`, `backend/tests/test_extended_cases.py` y los casos N06/X04 en `examples/extended/cases.json`; el parámetro textual acepta `LeerTexto` y rechaza un argumento numérico con `SEM_TYPE_MISMATCH`.
+- **Evidencia:** `backend/compiler/semantic.py`, `backend/tests/test_extended_cases.py` y los casos N06/X04 en `examples/extended/cases.json`; el parámetro textual acepta `LeerTexto` y rechaza un argumento numérico con `PS-SEM-03`.
 
 ## ADR-010 — Python y JavaScript como destinos comparables y ejecutables
 
@@ -79,7 +79,7 @@ Este registro documenta decisiones iniciales de implementación. Una decisión n
 - **Estado:** implementado y equivalencia de ejecución verificada en OCI el 2026-10-24.
 - **Decisión:** emitir literales numéricos integrales como flotantes en Python para mantener el tipo de doble precisión de JavaScript. Inferir parámetros usados como arreglos y rechazar argumentos escalares; copiar el arreglo 1D al entrar a la función (`list` en Python, `slice` en JavaScript).
 - **Motivo:** Python integers tienen precisión arbitraria y, sin conversión, podían divergir de JavaScript alrededor de `2^53`. Los arreglos son referencias mutables, de modo que pasar el objeto directamente no cumple paso por valor.
-- **Evidencia:** `backend/tests/test_codegen.py` prueba las emisiones; `test_semantic.py` comprueba tipo de parámetro, argumento inválido y dimensiones; `test_runner_integration.py` confirma valores cercanos a 2^53, productos grandes y copia de arreglos. Un caso con un producto `1e308 * 10` encontró salida no finita sin diagnóstico; `BaseEmitter.expression` ahora enruta suma/resta/multiplicación numéricas por `__ps_check_number`. `examples/extended/runtime-errors/nonfinite_operation.psc` verifica que Python y Node devuelvan `RUN_NONFINITE` en OCI.
+- **Evidencia:** `backend/tests/test_codegen.py` prueba las emisiones; `test_semantic.py` comprueba tipo de parámetro, argumento inválido y dimensiones; `test_runner_integration.py` confirma valores cercanos a 2^53, productos grandes y copia de arreglos. Un caso con un producto `1e308 * 10` encontró salida no finita sin diagnóstico; `BaseEmitter.expression` ahora enruta suma/resta/multiplicación numéricas por `__ps_check_number`. `examples/extended/runtime-errors/nonfinite_operation.psc` verifica que Python y Node devuelvan `PS-EJE-03` en OCI.
 
 ## ADR-012 — Contrato explícito para archivos de texto
 

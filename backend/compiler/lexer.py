@@ -86,7 +86,7 @@ class Lexer:
                 span = self._span(start)
                 self.diagnostics.append(
                     Diagnostic(
-                        "LEX_INVALID_CHAR",
+                        "PS-LEX-01",
                         "lexical",
                         "error",
                         f"Carácter no permitido: {bad!r}",
@@ -193,9 +193,7 @@ class Lexer:
             value = math.inf
         if not math.isfinite(value):
             self.diagnostics.append(
-                Diagnostic(
-                    "LEX_INVALID_NUMBER", "lexical", "error", "El literal numérico no es finito.", self._span(start)
-                )
+                Diagnostic("PS-LEX-02", "lexical", "error", "El literal numérico no es finito.", self._span(start))
             )
         self.tokens.append(Token("NUMBER", lexeme, value, self._span(start)))
 
@@ -225,7 +223,7 @@ class Lexer:
                         self._advance()
                     self.diagnostics.append(
                         Diagnostic(
-                            "LEX_INVALID_ESCAPE",
+                            "PS-LEX-03",
                             "lexical",
                             "error",
                             f"Escape inválido: \\{escaped}",
@@ -241,7 +239,7 @@ class Lexer:
         if not closed:
             self.diagnostics.append(
                 Diagnostic(
-                    "LEX_UNTERMINATED_STRING",
+                    "PS-LEX-04",
                     "lexical",
                     "error",
                     "Cadena sin comilla de cierre.",

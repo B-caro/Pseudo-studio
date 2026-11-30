@@ -182,7 +182,7 @@ def test_catalog_projects_and_test_routes_positive_and_negative(client: TestClie
             },
         )
         assert unavailable_tests.status_code == 503
-        assert unavailable_tests.json()["detail"]["code"] == "RUN_SANDBOX_UNAVAILABLE"
+        assert unavailable_tests.json()["detail"]["code"] == "PS-EJE-16"
     finally:
         client.app.state.sandbox_verification = original_verification
 
@@ -193,7 +193,7 @@ def test_catalog_projects_and_test_routes_positive_and_negative(client: TestClie
 
     no_active_run = client.post("/api/v1/runs/not-active/cancel")
     assert no_active_run.status_code == 404
-    assert no_active_run.json()["detail"]["code"] == "RUN_NOT_ACTIVE"
+    assert no_active_run.json()["detail"]["code"] == "PS-EJE-19"
     cancellations: list[str] = []
 
     def cancel_active(run_id: str) -> bool:
@@ -266,7 +266,7 @@ def test_inspector_exports_match_selected_data_even_when_source_has_errors(clien
     exported = client.post("/api/v1/exports", json={"kind": "diagnostics", "source": invalid_source})
     assert exported.status_code == 201, exported.text
     diagnostics = json.loads(client.get(exported.json()["url"]).content)
-    assert any(item["code"] == "LEX_INVALID_CHAR" for item in diagnostics)
+    assert any(item["code"] == "PS-LEX-01" for item in diagnostics)
     assert client.post("/api/v1/exports", json={"kind": "ast", "source": invalid_source}).status_code == 422
 
 
@@ -447,7 +447,7 @@ def test_api_error_status_matrix_is_structured_and_has_no_tracebacks(client: Tes
     )
     client.app.state.sandbox_verification = original_verification
     assert unavailable.status_code == 503
-    assert unavailable.json()["detail"]["code"] == "RUN_SANDBOX_UNAVAILABLE"
+    assert unavailable.json()["detail"]["code"] == "PS-EJE-16"
     assert "traceback" not in unavailable.text.lower()
 
 
@@ -488,6 +488,6 @@ def test_interactive_websocket_protocol_compile_and_sandbox_failures(client: Tes
         with client.websocket_connect("/api/v1/run/interactive") as websocket:
             websocket.send_json({"type": "start", "source": "Inicio\nFin\n", "target": "python"})
             event = websocket.receive_json()
-            assert event["code"] == "RUN_SANDBOX_UNAVAILABLE"
+            assert event["code"] == "PS-EJE-16"
     finally:
         client.app.state.sandbox_verification = original_verification

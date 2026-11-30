@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "delivery" / "fase-3"
 STAGING = ROOT / "delivery" / ".fase-3-build"
 DOCUMENTS = (
+    "CATALOGO_ERRORES.md",
     "INFORME_FASE_2.md",
     "INFORME_FASE_3.md",
     "GUION_DEFENSA_FASE_2.md",

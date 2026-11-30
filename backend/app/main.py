@@ -18,8 +18,8 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from backend.compiler.service import compile_source
-from backend.projects.store import ProjectConflict, ProjectNotFound, ProjectStore
-from backend.runtime.runner import OciRunner, RunnerBusy, RunnerUnavailable
+from backend.projects.store import ProjectStore, PseudoProjectConflict, PseudoProjectNotFound
+from backend.runtime.runner import OciRunner, PseudoRunnerBusy, PseudoRunnerUnavailable
 from backend.test_service.differential import compare_targets
 from backend.test_service.official import official_case_requests, official_data
 from backend.test_service.reporting import report_markdown, report_pdf
@@ -272,7 +272,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
             raise HTTPException(
                 status_code=503,
                 detail={
-                    "code": "RUN_SANDBOX_UNAVAILABLE",
+                    "code": "PS-EJE-16",
                     "message": "La ejecución está deshabilitada porque el aislamiento OCI no pasó su verificación.",
                     "sandbox": status,
                     "verification": app.state.sandbox_verification,
@@ -321,7 +321,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
         if payload.project_id:
             try:
                 app.state.store.get_project(payload.project_id)
-            except ProjectNotFound as error:
+            except PseudoProjectNotFound as error:
                 raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
         result = compile_source(payload.source, targets=(payload.target,))
         if not result.translatable:
@@ -338,24 +338,22 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
                 artifact.artifact_hash,
                 run_id,
             )
-        except RunnerUnavailable as error:
-            raise HTTPException(
-                status_code=503, detail={"code": "RUN_SANDBOX_UNAVAILABLE", "details": error.details}
-            ) from error
-        except RunnerBusy as error:
+        except PseudoRunnerUnavailable as error:
+            raise HTTPException(status_code=503, detail={"code": "PS-EJE-16", "details": error.details}) from error
+        except PseudoRunnerBusy as error:
             raise HTTPException(status_code=429, detail={"code": str(error)}) from error
         except ValueError as error:
-            raise HTTPException(status_code=422, detail={"code": "RUN_INPUT_INVALID", "message": str(error)}) from error
+            raise HTTPException(status_code=422, detail={"code": "PS-EJE-02", "message": str(error)}) from error
         app.state.store.record_run(execution.to_dict(), payload.project_id)
         return execution.to_dict()
 
     @app.post("/api/v1/runs/{run_id}/cancel")
     async def cancel_run(run_id: str) -> dict[str, Any]:
         if not all(char.isalnum() or char in "-_" for char in run_id):
-            raise HTTPException(status_code=400, detail={"code": "RUN_ID_INVALID"})
+            raise HTTPException(status_code=400, detail={"code": "PS-EJE-21"})
         cancelled = await asyncio.to_thread(app.state.runner.cancel, run_id)
         if not cancelled:
-            raise HTTPException(status_code=404, detail={"code": "RUN_NOT_ACTIVE"})
+            raise HTTPException(status_code=404, detail={"code": "PS-EJE-19"})
         return {"run_id": run_id, "status": "cancellation_requested"}
 
     @app.get("/api/v1/examples")
@@ -406,7 +404,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
         if payload.project_id:
             try:
                 app.state.store.get_project(payload.project_id)
-            except ProjectNotFound as error:
+            except PseudoProjectNotFound as error:
                 raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
         if payload.example_id:
             data = official_data()
@@ -431,7 +429,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
                         compiled.source_hash,
                         artifact.artifact_hash,
                     )
-                except RunnerBusy as error:
+                except PseudoRunnerBusy as error:
                     raise HTTPException(status_code=429, detail={"code": str(error)}) from error
                 actual = execution.stdout
                 passed = (
@@ -499,7 +497,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
     async def get_project(project_id: str) -> dict[str, Any]:
         try:
             return app.state.store.get_project(project_id)
-        except ProjectNotFound as error:
+        except PseudoProjectNotFound as error:
             raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
 
     @app.put("/api/v1/projects/{project_id}")
@@ -511,9 +509,9 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
                 name=payload.name,
                 source=payload.source,
             )
-        except ProjectNotFound as error:
+        except PseudoProjectNotFound as error:
             raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
-        except ProjectConflict as error:
+        except PseudoProjectConflict as error:
             raise HTTPException(
                 status_code=409, detail={"code": "PROJECT_VERSION_CONFLICT", "message": str(error)}
             ) from error
@@ -522,21 +520,21 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
     async def duplicate_project(project_id: str) -> dict[str, Any]:
         try:
             return app.state.store.duplicate_project(project_id)
-        except ProjectNotFound as error:
+        except PseudoProjectNotFound as error:
             raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
 
     @app.delete("/api/v1/projects/{project_id}", status_code=204)
     async def delete_project(project_id: str) -> None:
         try:
             app.state.store.delete_project(project_id)
-        except ProjectNotFound as error:
+        except PseudoProjectNotFound as error:
             raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
 
     @app.get("/api/v1/projects/{project_id}/runs")
     async def project_runs(project_id: str) -> dict[str, Any]:
         try:
             app.state.store.get_project(project_id)
-        except ProjectNotFound as error:
+        except PseudoProjectNotFound as error:
             raise HTTPException(status_code=404, detail={"code": "PROJECT_NOT_FOUND"}) from error
         return {"runs": [item for item in app.state.store.list_runs() if item["project_id"] == project_id]}
 
@@ -658,7 +656,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
                     output_bytes += len(chunk)
                     session.stdout.extend(chunk)
                     if output_bytes > app.state.runner.output_limit:
-                        session.forced_status = ("output_limited", "RUN_OUTPUT_LIMIT")
+                        session.forced_status = ("output_limited", "PS-EJE-15")
                         await asyncio.to_thread(app.state.runner.cancel, session.run_id)
                         return
                     await send({"event": "stdout", "data": chunk.decode("utf-8", errors="replace")})
@@ -679,7 +677,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
                         output_bytes += len(line) + 1
                         session.stderr.extend(line + b"\n")
                         if output_bytes > app.state.runner.output_limit:
-                            session.forced_status = ("output_limited", "RUN_OUTPUT_LIMIT")
+                            session.forced_status = ("output_limited", "PS-EJE-15")
                             await asyncio.to_thread(app.state.runner.cancel, session.run_id)
                         else:
                             await send({"event": "stderr", "data": line.decode("utf-8", errors="replace") + "\n"})
@@ -698,7 +696,7 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
             receive_task = asyncio.create_task(websocket.receive_json())
             while session.process.returncode is None:
                 if input_wait_started is None and time.monotonic() > active_timeout_deadline:
-                    session.forced_status = ("timed_out", "RUN_TIMEOUT")
+                    session.forced_status = ("timed_out", "PS-EJE-12")
                     await asyncio.to_thread(app.state.runner.cancel, session.run_id)
                     break
                 done, _ = await asyncio.wait({receive_task}, timeout=0.1)
@@ -714,9 +712,9 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
                             active_timeout_deadline += time.monotonic() - input_wait_started
                             input_wait_started = None
                     except ValueError as error:
-                        await send({"event": "error", "code": "RUN_INPUT_INVALID", "message": str(error)})
+                        await send({"event": "error", "code": "PS-EJE-02", "message": str(error)})
                     except RuntimeError:
-                        await send({"event": "error", "code": "RUN_SESSION_CLOSED"})
+                        await send({"event": "error", "code": "PS-EJE-20"})
                 elif message_type == "cancel":
                     await asyncio.to_thread(app.state.runner.cancel, session.run_id)
                     break
@@ -740,18 +738,16 @@ def create_app(*, store: ProjectStore | None = None, runner: OciRunner | None = 
             await send(
                 {
                     "event": "error",
-                    "code": error.detail.get("code", "RUN_UNAVAILABLE")
-                    if isinstance(error.detail, dict)
-                    else "RUN_UNAVAILABLE",
+                    "code": error.detail.get("code", "PS-EJE-18") if isinstance(error.detail, dict) else "PS-EJE-18",
                     "detail": error.detail,
                 }
             )
             await websocket.close(code=4403 if error.status_code == 503 else 4400)
-        except RunnerBusy as error:
+        except PseudoRunnerBusy as error:
             await send({"event": "error", "code": str(error), "message": str(error)})
             await websocket.close(code=4429)
-        except (RunnerUnavailable, ValueError) as error:
-            await send({"event": "error", "code": "RUN_SANDBOX_UNAVAILABLE", "message": str(error)})
+        except (PseudoRunnerUnavailable, ValueError) as error:
+            await send({"event": "error", "code": "PS-EJE-16", "message": str(error)})
             await websocket.close(code=4503)
         finally:
             if receive_task is not None and not receive_task.done():
